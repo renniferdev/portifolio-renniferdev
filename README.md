@@ -1,374 +1,151 @@
-# 💻 Portfólio - Desenvolvedor Full Stack Júnior
-
 <div align="center">
-  <img src="./frontend/public/img/renniferamarelo.jpg" alt="Rennifer Teixeira - Desenvolvedor Full Stack" width="200" style="border-radius: 50%; border: 3px solid #FFD700;">
-  
-  **Rennifer Teixeira**  
-  *Desenvolvedor Full Stack Júnior | JavaScript | React | Node.js*
+
+<img src="./frontend/public/img/rennifer.jpg" alt="Rennifer Teixeira" width="160">
+
+# Rennifer Teixeira
+
+**Desenvolvedor Full Stack**
+
+[Site](https://portifolio-renniferdev.vercel.app) · [LinkedIn](https://www.linkedin.com/in/rennifer-amilton-teixeira-08983219a/) · [GitHub](https://github.com/renniferdev) · [E-mail](mailto:rennifer10@gmail.com) · [Google Play](https://play.google.com/store/apps/details?id=com.allcanci.Allcanci)
+
 </div>
 
 ---
 
-Bem-vindo ao meu portfólio! Aqui você encontrará uma coleção de projetos que demonstram minha experiência em desenvolvimento Full Stack, com foco em **JavaScript, TypeScript, React.js, Next.js e Node.js**.
+## Sobre mim
+
+Desenvolvedor Full Stack com experiência em soluções completas: interfaces, APIs, bancos de dados, integrações e publicação de aplicações. Trabalho com JavaScript, TypeScript, React, React Native, Next.js e Node.js, integrando bancos relacionais e não relacionais, APIs REST e serviços em nuvem (AWS). Baseado em Betim - MG.
+
+### Formação
+
+- **Tecnólogo em Análise e Desenvolvimento de Sistemas**, Instituto Estácio de Sá (jan/2023 – jul/2025), concluído
+- **Pós-Graduação em Engenharia de Software**, Instituto Estácio de Sá (jan/2026 – dez/2026), em andamento
 
 ---
 
-## 📱 Apresentação do Portfólio
+## Stack técnica
 
-### **Portfólio Responsivo - Modo Claro e Escuro**
-O portfólio foi desenvolvido com suporte a temas claro e escuro, proporcionando uma experiência visual agradável em qualquer dispositivo:
-
-<div align="center">
-  <img src="./frontend/public/img/portifoliomodoclaro.png" alt="Portfólio em Modo Claro" width="45%" style="margin-right: 10px;">
-  <img src="./frontend/public/img/portifoliomodoescuro.png" alt="Portfólio em Modo Escuro" width="45%;">
-</div>
-
-### **Currículo**
-Meu currículo profissional está disponível em formato visual e pode ser visualizado em um modal interativo. Você também tem a opção de fazer o download do arquivo PDF:
-
-<div align="center">
-  <img src="./frontend/public/img/curriculo.png" alt="Currículo" width="60%">
-</div>
-
-**💡 Funcionalidade**: Clique no botão "Visualizar CV" para abrir o currículo em um modal. Se desejar, você pode fazer o download do arquivo PDF diretamente.
-
-### **Sobre Mim**
-Conheça mais sobre minha trajetória e experiência como desenvolvedor:
-
-<div align="center">
-  <img src="./frontend/public/img/sobremim.png" alt="Sobre Mim" width="60%">
-</div>
-
-### **API de Email**
-Implementei uma API robusta para envio de emails através do formulário de contato. O sistema utiliza **Nodemailer** para garantir entrega confiável e segura de mensagens:
-
-<div align="center">
-  <img src="./frontend/public/img/api.png" alt="API de Email" width="60%">
-</div>
-
-**🔧 Detalhes Técnicos**:
-- Backend em **Node.js/Express**
-- Integração com **Gmail** via Nodemailer
-- Validação de dados no cliente e servidor
-- Tratamento de erros robusto
-- Variáveis de ambiente para segurança
+| Categoria | Tecnologias |
+| --- | --- |
+| Linguagens | JavaScript, TypeScript, Python, HTML5, CSS3 |
+| Front-end | React.js, Next.js, React Native, Tailwind CSS, SASS |
+| Back-end | Node.js, Express, REST APIs |
+| Banco de dados | PostgreSQL, MySQL, DynamoDB, Prisma ORM |
+| DevOps & Cloud | AWS, Docker, Vercel, Git, GitHub |
+| Ferramentas & Integrações | Bling, Bitrix24 |
 
 ---
 
-## 👋 Sobre Mim
+## Projetos em destaque
 
-Sou um **Desenvolvedor Full Stack Júnior** apaixonado por criar soluções web modernas, escaláveis e com excelente experiência do usuário. Tenho experiência prática em:
+### Mapa Comercial e Inteligência Geográfica
 
-- ✅ Desenvolvimento de aplicações web responsivas e acessíveis, bem como aplicativos nativos para iOS e Android, seguindo boas práticas de UI/UX e performance
-- ✅ Integração de APIs REST e comunicação front-end/back-end
-- ✅ Implementação de boas práticas de código e arquitetura
-- ✅ Versionamento com Git e organização de projetos
-- ✅ Deploy e otimização de aplicações em produção
+Mapa web e mobile integrado ao Bitrix24 para visualizar clientes, escolas, prefeituras, empresas e oportunidades comerciais. Tem filtros por responsável e etapa do funil, criação de rotas comerciais e carregamento otimizado por área visível (bounding box), com paginação, cache e carregamento sob demanda.
 
-Meu objetivo é contribuir para equipes de desenvolvimento, aprender continuamente e entregar código de qualidade que agregue valor aos projetos.
+**Tecnologias:** React, React Native, Node.js, Bitrix24, Mapas
 
----
+<img src="./frontend/public/img/mapa/1.jpeg" alt="Mapa Comercial com filtros por responsável e etapa do funil" width="700">
 
-## ���️ Tecnologias & Ferramentas
+### Simulador de Orçamentos e Automação de Documentos
 
-### **Front-end**
-- **React.js** - Componentes reutilizáveis e gerenciamento de estado
-- **JavaScript/TypeScript** - Lógica robusta e tipagem segura
-- **Styled Components** - CSS-in-JS para estilos dinâmicos e escaláveis
-- **Swiper.js** - Carrosséis e sliders interativos
-- **Typed.js** - Efeitos de digitação e animações de texto
-- **HTML5 & CSS3** - Semântica e responsividade
+Sistema de PDV e simulação de propostas para feiras, eventos e operações comerciais. Formulários com cálculos automáticos e regras de negócio, e automação em Python para gerar e preencher contratos, propostas e documentos corporativos.
 
-### **Back-end**
-- **Node.js** - Runtime JavaScript para servidor
-- **Express.js** - Framework web minimalista e flexível
-- **Nodemailer** - Integração de envio de emails
-- **CORS** - Gerenciamento de requisições cross-origin
-- **Dotenv** - Variáveis de ambiente seguras
+**Tecnologias:** React, Python, Automação, PDV
 
-### **Ferramentas & Plataforma**
-- **Git & GitHub** - Controle de versão e repositório
-- **Vercel** - Deploy de front-end e back-end serverless
-- **npm** - Gerenciador de pacotes
-- **VS Code** - Editor de código
+<img src="./frontend/public/img/simulador/1.png" alt="Tela do Simulador de Orçamentos" width="700">
+
+### Allcanci — Gestão Escolar
+
+Aplicativo mobile para gestão escolar, com monitoramento em tempo real de equipamentos e relatórios de consumo e desempenho. Publicado na [Google Play](https://play.google.com/store/apps/details?id=com.allcanci.Allcanci).
+
+**Tecnologias:** React Native, TypeScript, Tailwind CSS, AWS
+
+<img src="./frontend/public/img/allcanci.PNG" alt="Tela de login do aplicativo Allcanci" width="320">
 
 ---
 
-## 🏗️ Arquitetura & Organização do Projeto
+## Sobre este portfólio
 
-O projeto segue uma estrutura **modular e escalável**, separando claramente as responsabilidades entre front-end e back-end:
+### Funcionalidades
+
+- Página única com seções: início, sobre mim, stack técnica, projetos e contato
+- Tema claro e escuro
+- Visualização do currículo em modal, com download do PDF
+- Projetos com galeria de imagens e estudo de caso (problema, solução, funcionalidades e resultado)
+- Formulário de contato que envia e-mail pelo backend (Nodemailer + Gmail)
+
+### Tecnologias
+
+- **Frontend:** React 18 (Create React App), styled-components, Swiper, Typed.js, http-proxy-middleware
+- **Backend:** Node.js, Express, Nodemailer, CORS, dotenv
+- **Deploy:** Vercel (frontend e backend)
+
+### Estrutura de pastas
 
 ```
-portifolio-renniferdev/
-├── frontend/                    # Aplicação React
-│   ├── public/
-│   │   └── img/                # Imagens e assets do portfólio
-│   ├─��� src/
-│   │   ├── components/         # Componentes reutilizáveis
-│   │   │   ├── Header.js       # Navegação principal
-│   │   │   ├── Home.js         # Seção inicial
-│   ���   │   ├── About.js        # Sobre mim
-│   │   │   ├── Skills.js       # Habilidades técnicas
-│   │   │   ├── Portfolio.js    # Galeria de projetos
-│   │   │   ├── Contact.js      # Formulário de contato
-│   │   │   ├── Modal.js        # Modal reutilizável
-│   │   │   ├── CVModal.js      # Modal para CV
-│   │   │   ├── Footer.js       # Rodapé
-│   │   │   ├── ScrollUp.js     # Botão scroll to top
-│   │   │   └── ColorPalette.js # Seletor de tema
-│   │   ├── config/             # Configurações
-│   │   ├── App.js              # Componente raiz
-│   │   ├── index.js            # Ponto de entrada
-│   │   ├── index.css           # Estilos globais
-│   │   └── setupProxy.js       # Proxy para API
-│   ├── package.json
-│   └── .env.local.example      # Variáveis de ambiente
-│
-├── backend/                     # API Node.js/Express
-│   ├── api/
-│   │   ├── index.js            # Configuração principal
-│   │   ├── health.js           # Health check
-│   │   ├── send-email.js       # Lógica de email
-│   │   └── debug.js            # Utilitários de debug
-│   ├── index.js                # Ponto de entrada
-│   ├── server.js               # Servidor Express
-│   ├── package.json
-│   ├── .env.example            # Variáveis de ambiente
-│   └── vercel.json             # Configuração Vercel
-│
-└── README.md                    # Este arquivo
+.
+├── backend/
+│   ├── api/            # funções serverless (health, send-email, debug)
+│   ├── index.js        # app Express exportado para a Vercel
+│   ├── server.js       # servidor local (app.listen na porta 5000)
+│   └── .env.example
+├── frontend/
+│   ├── public/         # index.html, imagens e currículo em PDF
+│   └── src/
+│       ├── components/ # Header, Home, About, Skills, Portfolio, Contact...
+│       ├── App.js
+│       └── setupProxy.js
+└── vercel.json
 ```
 
-### **Princípios de Organização**
-
-- **Separação de Responsabilidades**: Front-end e back-end em diretórios distintos
-- **Componentização**: Componentes React pequenos, focados e reutilizáveis
-- **Configuração Centralizada**: Variáveis de ambiente em `.env`
-- **Escalabilidade**: Estrutura preparada para crescimento
-
 ---
 
-## 🎯 Técnicas & Boas Práticas Aplicadas
+## Como rodar localmente
 
-### **1. Componentização**
-Componentes React bem estruturados e reutilizáveis, cada um com responsabilidade única:
-- Componentes funcionais com hooks
-- Props tipadas e validadas
-- Separação clara entre componentes de apresentação e lógica
+Requisitos: Node.js e npm.
 
-### **2. Clean Code**
-- Nomes descritivos para variáveis, funções e componentes
-- Funções pequenas e focadas em uma única responsabilidade
-- Comentários apenas quando necessário
-- Código legível e fácil de manter
+### Backend (porta 5000)
 
-### **3. Responsividade**
-- Design mobile-first
-- Media queries para diferentes breakpoints
-- Componentes adaptáveis a qualquer tamanho de tela
-- Testes em múltiplos dispositivos
-
-### **4. Acessibilidade (A11y)**
-- Semântica HTML correta
-- Atributos ARIA quando necessário
-- Contraste adequado de cores
-- Navegação por teclado funcional
-- Suporte a leitores de tela
-
-### **5. Integração com APIs**
-- Comunicação REST entre front-end e back-end
-- Tratamento de erros robusto
-- Validação de dados no cliente e servidor
-- Proxy configurado para desenvolvimento local
-
-### **6. Separação de Responsabilidades**
-- **Front-end**: Interface, interação do usuário, validação de entrada
-- **Back-end**: Lógica de negócio, segurança, integração com serviços externos
-- **Variáveis de Ambiente**: Dados sensíveis protegidos
-
-### **7. Segurança**
-- Variáveis de ambiente para dados sensíveis (chaves de API, credenciais)
-- CORS configurado adequadamente
-- Validação de entrada no servidor
-- Proteção contra requisições malformadas
-
-### **8. Versionamento com Git**
-- Commits descritivos e atômicos
-- Branches para features e fixes
-- `.gitignore` configurado para excluir arquivos sensíveis
-- Histórico claro e rastreável
-
----
-
-## 📋 Processo de Desenvolvimento
-
-### **Fase 1: Planejamento**
-- Definição de requisitos e escopo
-- Prototipagem e wireframes
-- Planejamento da arquitetura
-
-### **Fase 2: Desenvolvimento Front-end**
-- Criação de componentes React
-- Implementação de estilos com Styled Components
-- Integração com APIs
-- Testes de responsividade
-
-### **Fase 3: Desenvolvimento Back-end**
-- Criação de endpoints REST
-- Implementação de lógica de negócio
-- Integração com serviços externos (ex: Nodemailer)
-- Validação e tratamento de erros
-
-### **Fase 4: Integração**
-- Conexão front-end com back-end
-- Testes de fluxo completo
-- Ajustes e otimizações
-
-### **Fase 5: Deploy**
-- Configuração de variáveis de ambiente
-- Deploy no Vercel
-- Testes em produção
-- Monitoramento e manutenção
-
----
-
-## 📸 Galeria do Projeto
-
-Abaixo estão imagens que demonstram a estrutura e interface do portfólio:
-
-### **Estrutura de Pastas**
-![Estrutura do Projeto](./frontend/public/img/initial-setup.png)
-
-### **Tecnologias Utilizadas**
-![Tecnologias](./frontend/public/img/minhas-tecnologias.png)
-
-### **Projetos em Destaque**
-
-#### Projeto 1: AllCanci
-![AllCanci](./frontend/public/img/allcanci.PNG)
-![AllCanci Modal](./frontend/public/img/MODAL1allcanci.PNG)
-
-#### Projeto 2: Barbearia
-![Barbearia](./frontend/public/img/barbearia.png)
-
-#### Projeto 3: Fabric & Tales
-![Fabric & Tales](./frontend/public/img/fabric-e-tales.png)
-
-#### Projeto 4: Quiz
-![Quiz](./frontend/public/img/quiz-img.png)
-
-#### Projeto 5: Busca de CEP
-![CEP](./frontend/public/img/Cep.png)
-
----
-
-## 🚀 Como Rodar o Projeto Localmente
-
-### **Pré-requisitos**
-- Node.js (v14 ou superior)
-- npm ou yarn
-- Git
-
-### **Passo 1: Clonar o Repositório**
-```bash
-git clone https://github.com/seu-usuario/portifolio-renniferdev.git
-cd portifolio-renniferdev
-```
-
-### **Passo 2: Configurar o Front-end**
-```bash
-cd frontend
-npm install
-cp .env.local.example .env.local
-npm start
-```
-
-O front-end estará disponível em `http://localhost:3000`
-
-### **Passo 3: Configurar o Back-end**
-Em outro terminal:
 ```bash
 cd backend
 npm install
-cp .env.example .env
+cp .env.example .env   # preencha os valores
+node server.js
 ```
 
-Edite o arquivo `.env` com suas credenciais:
-```env
-GMAIL_USER=seu-email@gmail.com
-GMAIL_PASSWORD=sua-senha-app
-GMAIL_FROM_NAME=Portfólio Rennifer
-GMAIL_RECIPIENT_EMAIL=seu-email@gmail.com
-```
+Variáveis usadas pelo backend (`backend/.env`):
 
-Inicie o servidor:
+| Variável | Descrição |
+| --- | --- |
+| `PORT` | Porta do servidor (padrão: 5000) |
+| `GMAIL_USER` | Conta Gmail usada para enviar o e-mail |
+| `GMAIL_PASSWORD` | Senha de app do Gmail |
+| `GMAIL_FROM_NAME` | Nome do remetente (opcional) |
+| `GMAIL_RECIPIENT_EMAIL` | E-mail que recebe as mensagens (opcional) |
+
+> Use `node server.js`: o `npm start` executa `index.js`, que não inicia o servidor local.
+
+### Frontend (porta 3000)
+
 ```bash
+cd frontend
+npm install
 npm start
 ```
 
-O back-end estará disponível em `http://localhost:5000`
+Variável usada pelo frontend (`frontend/.env.local`):
 
-### **Passo 4: Testar a Integração**
-- Acesse `http://localhost:3000`
-- Preencha o formulário de contato
-- Verifique se o email foi recebido
+| Variável | Descrição |
+| --- | --- |
+| `REACT_APP_API_URL` | URL do backend. Sem ela, o formulário usa a API em produção. Para o backend local, use `http://localhost:5000` |
 
----
-
-## 🔗 Links Importantes
-
-- **🌐 Portfólio Online**: [Visite meu portfólio](https://seu-dominio.com)
-- **📂 Repositório GitHub**: [github.com/seu-usuario/portifolio-renniferdev](https://github.com/seu-usuario/portifolio-renniferdev)
-- **💼 LinkedIn**: [linkedin.com/in/seu-perfil](https://linkedin.com/in/seu-perfil)
-- **📧 Email**: rennifer10@gmail.com
+Build de produção: `npm run build` dentro de `frontend/`.
 
 ---
 
-## 💼 Para Recrutadores
+## Contato
 
-Olá! Se você está aqui, é porque está buscando um desenvolvedor Full Stack comprometido com qualidade e aprendizado contínuo.
-
-### **O que você encontrará neste portfólio:**
-
-✨ **Código de Qualidade**: Projetos desenvolvidos seguindo boas práticas, padrões de design e princípios SOLID
-
-🎯 **Experiência Prática**: Projetos reais que demonstram capacidade de resolver problemas e integrar tecnologias
-
-📚 **Aprendizado Contínuo**: Demonstração de evolução técnica e disposição para aprender novas tecnologias
-
-🚀 **Produção-Ready**: Aplicações deployadas e funcionando em produção
-
-### **Minhas Qualidades:**
-
-- Desenvolvedor proativo e autodidata
-- Excelente comunicação e trabalho em equipe
-- Atenção a detalhes e qualidade de código
-- Capacidade de aprender rapidamente
-- Comprometido com boas práticas e arquitetura limpa
-
-### **Estou Aberto a:**
-
-- 🎯 Oportunidades como Desenvolvedor Full Stack Júnior
-- 🤝 Projetos desafiadores que me permitam crescer
-- 💡 Feedback e mentoria de desenvolvedores experientes
-- 🌱 Contribuições em projetos open-source
-
-**Se você acredita que posso agregar valor à sua equipe, entre em contato!** Estou entusiasmado em discutir como posso contribuir para seus projetos.
-
----
-
-## 📄 Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo LICENSE para mais detalhes.
-
----
-
-## 🙏 Agradecimentos
-
-Agradeço a todos que visitam meu portfólio e consideram meu trabalho. Seu feedback é valioso para meu crescimento como desenvolvedor.
-
----
-
-**Desenvolvido com ❤️ por Rennifer Teixeira**
-
-*Última atualização: 02/01/2026*
+- **E-mail:** [rennifer10@gmail.com](mailto:rennifer10@gmail.com)
+- **LinkedIn:** [rennifer-amilton-teixeira](https://www.linkedin.com/in/rennifer-amilton-teixeira-08983219a/)
+- **GitHub:** [renniferdev](https://github.com/renniferdev)
+- **Site:** [portifolio-renniferdev.vercel.app](https://portifolio-renniferdev.vercel.app)
