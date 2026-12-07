@@ -123,71 +123,71 @@ const projectsEn = {
   2: {
     title: 'Sales Map and Geographic Intelligence',
     description:
-      'Web and mobile map integrated with Bitrix24. Shows customers, schools, city halls, companies and sales opportunities. Filters by owner, pipeline stage and location. Creation and organization of sales routes. Optimized pin loading by visible area, pagination, caching and on-demand loading. Integration of different data sources with geolocation.',
+      'Web and mobile map integrated with Bitrix24 that builds visit routes for the sales team. Before, planning a route with 15 to 20 schools took about 30 minutes, and the company even had one person focused on it. With the map, each sales rep builds the day\'s route in 3 to 5 minutes and opens it straight in Google Maps, or shares it on WhatsApp. It covers more than 200,000 schools across Brazil, and managers track customers, reps and regions on a single screen.',
     badges: [PROFESSIONAL, { icon: 'uil uil-share-alt', text: 'Bitrix24 integration' }],
-    tags: ['React', 'React Native', 'Node.js', 'Bitrix24', 'Maps'],
     images: [
       {
         caption: {
-          title: 'Sales Map with Geographic Intelligence',
+          title: 'Daily route built in minutes',
           paragraphs: [
-            'Brings schools, customers, opportunities and pipeline deals into a single geographic view, turning CRM data into a practical tool for the sales team.',
-            'Value delivered: clearer territory coverage, less time spent looking for customers and better-targeted sales actions.',
+            'The rep picks nearby schools from their own portfolio, reorders the stops and taps "Start": the route opens straight in Google Maps with the correct addresses and coordinates. They can also tap "Share" to send it on WhatsApp.',
+            'Value delivered: a 15–20 school route that took about 30 minutes of copying addresses from the CRM now takes the rep 3 to 5 minutes.',
           ],
         },
       },
       {
         caption: {
-          title: 'Location-Driven Sales Navigation',
+          title: 'The whole sales pipeline on one map',
           paragraphs: [
-            'Sales reps can see nearby deals, check school details and trigger sales actions straight from the map, spotting which customers are close to them.',
-            'Value delivered: fewer unnecessary trips, better visit planning and higher field productivity.',
+            'Schools, customers and opportunities from Bitrix24 show up on the map, filtered by sales rep and pipeline stage. Reps only see their own portfolio; managers see the whole company, how many customers each rep has and which regions they cover.',
+            'Value delivered: a clear view of who is already a customer and who is still to be won in each region, without opening the CRM record by record.',
           ],
         },
       },
       {
         caption: {
-          title: 'Creating and Sharing Sales Routes',
+          title: 'Nearby schools and new opportunities',
           paragraphs: [
-            'Sales reps can select schools and customers, build a custom route, reorder the stops and share the plan before starting their visits.',
-            'Value delivered: planning ahead, less operational time and better use of the sales schedule.',
+            'Tapping a school shows its details and the available sales actions. Besides schools already in the pipeline, the map shows the "Out of pipeline" base: schools across Brazil the company had never reached, used for door-to-door prospecting.',
+            'Value delivered: fewer wasted trips and a new source of leads for Bitrix24.',
           ],
         },
       },
       {
         caption: {
-          title: 'Optimized Backend with On-Demand Geographic Loading',
+          title: 'Fast even with 200,000+ schools',
           paragraphs: [
-            'The map only queries records inside the visible area (Bounding Box), fetching new data on demand as the user pans or zooms — without loading the entire national database at once. Backend updates reach the frontend through Server-Sent Events (SSE), with no repeated polling.',
-            'Bounding Box (BBOX): a geographic query limited to the visible map bounds. On-demand loading: only the data needed for the visible region is fetched. SSE (Server-Sent Events): a channel the server uses to push real-time updates to the frontend.',
-            'Value delivered: faster loading, less data transfer, lower resource usage and the ability to handle a much larger geographic database without slowing the map down.',
+            'The map never loads the whole database. It only fetches schools inside the visible area (Bounding Box): 5 to 7 schools around a rep, or 100 to 300 when a manager browses the "Out of pipeline" base. Zooming out loads the next regions. Repeat queries come from cache in seconds, and new leads appear instantly through Server-Sent Events (SSE), without reloading the map.',
+            'Behind the scenes, every change in Bitrix24 fires a webhook to a service on AWS EC2, which writes only new data to PostgreSQL.',
+            'Value delivered: a light map that is always up to date, without constantly querying the CRM.',
           ],
         },
       },
       {
         caption: {
-          title: 'Map Data Quality and Diagnostics Panel',
+          title: 'Data quality panel',
           paragraphs: [
-            'Maintenance tools that show which deals appear on the map, which were left out and which were ignored by business rules. Individual records can be inspected to find problems such as missing or incomplete addresses, missing latitude/longitude, ignored categories and inconsistent records.',
-            'Value delivered: faster database maintenance, fewer geographic errors, higher data quality and a more reliable map for the sales team.',
+            'Shows which deals appear on the map, which were left out and why: missing or incomplete address, missing latitude/longitude, ignored category or inconsistent record. Each record can be inspected individually.',
+            'Value delivered: faster fixes to the database and a map the sales team can trust.',
           ],
         },
       },
     ],
     problem:
-      'The sales team dealt with customers, schools, city halls and companies spread across a wide area, and struggled to see and prioritize opportunities by region and owner.',
+      'Sales reps visit schools to sell the company\'s product. To plan a route, someone had to open Bitrix24, look up each school in the "to visit" stage one by one and copy the addresses into Google Maps: about 30 minutes for a 15–20 school route, every day, and the company even had one person focused on it. Managers also had no geographic view of who was already a customer or which regions each rep covered.',
     solution:
-      'A web and mobile app integrated with Bitrix24, with a geographic view of customers and opportunities, filters by owner and pipeline stage, and data loading optimized by visible area.',
+      'A map fed automatically by Bitrix24. Reps only see the schools in their own portfolio, filter by pipeline stage, pick the closest ones and build the route for today (or any other day) in a few minutes. The route opens straight in Google Maps with the correct coordinates, or can be shared on WhatsApp. Managers see every customer and opportunity on the map, filter by rep and track how many customers each one has and which regions they cover. I also built the "Out of pipeline" base, with schools across Brazil the company had never reached, to prospect new leads.',
     features: [
-      'Bitrix24 integration',
-      'Geographic view of customers and opportunities',
-      'Filters by owner and pipeline stage',
-      'Creation and organization of sales routes',
-      'Optimized loading by visible area, pagination and caching',
+      'Daily route built in 3 to 5 minutes that opens straight in Google Maps or can be shared on WhatsApp',
+      'Each rep only sees their own portfolio, filtered by pipeline stage',
+      'Manager view: customers by rep and by region',
+      '"Out of pipeline" base with 200,000+ schools for prospecting new leads',
+      'Bitrix24 webhooks processed by a service on AWS EC2, writing only new data to PostgreSQL',
+      'Loading by visible area (BBOX), caching and real-time updates via SSE',
       'Web and mobile app',
     ],
     result:
-      'Sales tool in daily use for geographic visualization and prioritization of customers and opportunities, with data loading optimized by visible area.',
+      'A route that took about 30 minutes is now built in 3 to 5 minutes by the rep, with no one needing to focus on it. The company gained a new source of leads from schools that had never been mapped, and managers can see the customer portfolio by rep and by region on a single map.',
   },
 
   3: {

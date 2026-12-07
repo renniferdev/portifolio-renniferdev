@@ -183,59 +183,59 @@ function Portfolio() {
       id: 2,
       title: 'Mapa Comercial e Inteligência Geográfica',
       description:
-        'Desenvolvimento de mapa web e mobile integrado ao Bitrix24. Visualização de clientes, escolas, prefeituras, empresas e oportunidades comerciais. Filtros por responsável, etapa do funil e localização. Criação e organização de rotas comerciais. Otimização do carregamento de pins por área visível, paginação, cache e carregamento sob demanda. Integração de diferentes bases de dados com geolocalização.',
-      image: '/img/mapa/1.webp',
-      imageSize: { width: 1600, height: 772 },
-      tags: ['React', 'React Native', 'Node.js', 'Bitrix24', 'Mapas'],
+        'Mapa web e mobile integrado ao Bitrix24 que monta as rotas de visita dos vendedores. Antes, montar uma rota de 15 a 20 escolas levava cerca de 30 minutos, e a empresa chegou a ter uma pessoa com foco nisso. Com o mapa, o próprio vendedor monta a rota do dia em 3 a 5 minutos e já abre direto no Google Maps, ou a compartilha pelo WhatsApp. A base cobre mais de 200 mil escolas do Brasil, e o gestor acompanha clientes, vendedores e regiões numa única tela.',
+      image: '/img/mapa/3.webp',
+      imageSize: { width: 1600, height: 775 },
+      tags: ['React', 'React Native', 'Node.js', 'PostgreSQL', 'AWS', 'Bitrix24'],
       images: [
+        {
+          src: '/img/mapa/3.webp',
+          caption: {
+            title: 'Rota do dia montada em minutos',
+            paragraphs: [
+              'O vendedor seleciona as escolas da sua carteira que estão perto dele, reorganiza a ordem das paradas e toca em "Iniciar": a rota abre direto no Google Maps, com os endereços e as coordenadas corretas. Se quiser, também pode tocar em "Compartilhar" e enviá-la pelo WhatsApp.',
+              'Valor gerado: uma rota de 15 a 20 escolas, que levava cerca de 30 minutos para montar copiando endereços do CRM, passou a ser montada em 3 a 5 minutos pelo próprio vendedor.',
+            ],
+          },
+        },
         {
           src: '/img/mapa/1.webp',
           caption: {
-            title: 'Mapa Comercial com Inteligência Geográfica',
+            title: 'Todo o funil comercial num mapa só',
             paragraphs: [
-              'Centraliza escolas, clientes, oportunidades e negócios do funil comercial em uma única visualização geográfica, transformando os dados do CRM em uma ferramenta prática para a equipe comercial.',
-              'Valor gerado: mais clareza territorial, redução do tempo gasto procurando clientes e melhor direcionamento das ações comerciais.',
+              'Escolas, clientes e oportunidades do Bitrix24 aparecem no mapa, filtrados por vendedor e por etapa do funil. O vendedor vê só a própria carteira; o gestor vê a empresa inteira, quantos clientes cada vendedor tem e em quais regiões atua.',
+              'Valor gerado: visão clara de quem já é cliente e de quem ainda falta conquistar em cada região, sem abrir o CRM registro por registro.',
             ],
           },
         },
         {
           src: '/img/mapa/2.webp',
           caption: {
-            title: 'Navegação Comercial Orientada por Localização',
+            title: 'Escolas próximas e novas oportunidades',
             paragraphs: [
-              'O vendedor consegue visualizar os negócios próximos, consultar informações da escola e acessar ações comerciais diretamente pelo mapa, identificando quais clientes estão perto da sua posição.',
-              'Valor gerado: menos deslocamentos desnecessários, melhor planejamento das visitas e maior produtividade do vendedor em campo.',
-            ],
-          },
-        },
-        {
-          src: '/img/mapa/3.webp',
-          caption: {
-            title: 'Criação e Compartilhamento de Rotas Comerciais',
-            paragraphs: [
-              'O vendedor pode selecionar escolas e clientes, montar uma rota personalizada, reorganizar os pontos e compartilhar o planejamento antes de iniciar as visitas.',
-              'Valor gerado: planejamento antecipado, redução de tempo operacional e melhor aproveitamento da agenda comercial.',
+              'Ao tocar numa escola, o vendedor vê os dados dela e as ações comerciais disponíveis. Além das escolas já no funil, o mapa mostra a base "Fora do funil": escolas do Brasil que a empresa ainda não conhecia, usadas para prospectar porta a porta.',
+              'Valor gerado: menos deslocamentos desnecessários e uma nova fonte de leads para o Bitrix24.',
             ],
           },
         },
         {
           src: '/img/mapa/4.webp',
           caption: {
-            title: 'Backend Otimizado com Carregamento Geográfico Sob Demanda',
+            title: 'Rápido mesmo com mais de 200 mil escolas',
             paragraphs: [
-              'O mapa consulta apenas os registros dentro da área visível (Bounding Box), buscando novos dados sob demanda conforme o usuário navega ou altera o zoom — sem carregar toda a base nacional de uma vez. As atualizações do backend chegam ao frontend via Server-Sent Events (SSE), sem consultas repetitivas.',
-              'Bounding Box (BBOX): consulta geográfica limitada aos limites visíveis do mapa. Carregamento sob demanda: apenas os dados necessários para a região visualizada são buscados. SSE (Server-Sent Events): canal pelo qual o servidor envia atualizações ao frontend em tempo real.',
-              'Valor gerado: carregamento mais rápido, menor transferência de dados, menor consumo de recursos e capacidade de trabalhar com uma base geográfica muito maior sem deixar o mapa pesado.',
+              'O mapa nunca carrega a base inteira. Ele busca só as escolas da área visível na tela (Bounding Box): de 5 a 7 escolas em volta do vendedor, ou de 100 a 300 quando o gestor consulta a base "Fora do funil". Ao afastar o zoom, carrega as próximas regiões. Consultas repetidas vêm do cache em segundos, e novos leads aparecem na hora via Server-Sent Events (SSE), sem recarregar o mapa.',
+              'Por trás, cada alteração no Bitrix24 dispara um webhook para um serviço na AWS EC2, que grava no PostgreSQL só os dados que ainda não existem.',
+              'Valor gerado: mapa leve e sempre atualizado, sem consultar o CRM o tempo todo.',
             ],
           },
         },
         {
           src: '/img/mapa/5.webp',
           caption: {
-            title: 'Painel de Diagnóstico e Qualidade dos Dados do Mapa',
+            title: 'Painel de qualidade dos dados',
             paragraphs: [
-              'Ferramentas de manutenção que permitem identificar quais negócios aparecem no mapa, quais ficaram fora e quais foram ignorados pelas regras comerciais. É possível investigar registros individualmente e identificar problemas como endereço ausente ou incompleto, falta de latitude/longitude, categoria ignorada e inconsistências cadastrais.',
-              'Valor gerado: manutenção mais rápida da base, redução de erros geográficos, aumento da qualidade dos dados e maior confiabilidade do mapa utilizado pela equipe comercial.',
+              'Mostra quais negócios aparecem no mapa, quais ficaram de fora e por quê: endereço ausente ou incompleto, falta de latitude/longitude, categoria ignorada ou cadastro inconsistente. Cada registro pode ser investigado individualmente.',
+              'Valor gerado: correção rápida da base e um mapa em que a equipe comercial pode confiar.',
             ],
           },
         },
@@ -245,19 +245,20 @@ function Portfolio() {
         { icon: 'uil uil-share-alt', text: 'Integração com Bitrix24' },
       ],
       problem:
-        'A equipe comercial lidava com clientes, escolas, prefeituras e empresas dispersos geograficamente, com dificuldade de visualizar e priorizar oportunidades por região e responsável.',
+        'Os vendedores visitam escolas para vender o produto da empresa. Para montar a rota, alguém precisava entrar no Bitrix24, buscar uma a uma as escolas na etapa "a visitar" e copiar os endereços para o Google Maps: cerca de 30 minutos para uma rota de 15 a 20 escolas, todos os dias, e a empresa chegou a ter uma pessoa com foco nisso. O gestor também não tinha uma visão geográfica de quem já era cliente e de quais regiões cada vendedor cobria.',
       solution:
-        'Aplicação web e mobile integrada ao Bitrix24, com visualização geográfica de clientes e oportunidades, filtros por responsável e etapa do funil, e otimização do carregamento de dados por área visível.',
+        'Um mapa alimentado automaticamente pelo Bitrix24. O vendedor vê só as escolas da sua carteira, filtra pela etapa do funil, escolhe as mais próximas e monta a rota do dia (ou de qualquer outro dia) em poucos minutos. A rota abre direto no Google Maps, com as coordenadas corretas, ou pode ser compartilhada pelo WhatsApp. O gestor vê todos os clientes e oportunidades no mapa, filtra por vendedor e acompanha quantos clientes cada um tem e em quais regiões atua. Também criei a base "Fora do funil", com as escolas do Brasil que a empresa ainda não conhecia, para prospectar novos leads.',
       features: [
-        'Integração com Bitrix24',
-        'Visualização geográfica de clientes e oportunidades',
-        'Filtros por responsável e por etapa do funil',
-        'Criação e organização de rotas comerciais',
-        'Carregamento otimizado por área visível, paginação e cache',
-        'Aplicação Web e Mobile',
+        'Rota diária montada em 3 a 5 minutos, que abre direto no Google Maps ou pode ser compartilhada pelo WhatsApp',
+        'Cada vendedor vê só a própria carteira, filtrada por etapa do funil',
+        'Visão do gestor: clientes por vendedor e por região',
+        'Base "Fora do funil" com mais de 200 mil escolas para prospectar novos leads',
+        'Webhooks do Bitrix24 processados num serviço na AWS EC2, gravando no PostgreSQL só os dados novos',
+        'Carregamento por área visível (BBOX), cache e atualização em tempo real via SSE',
+        'Aplicação web e mobile',
       ],
       result:
-        'Ferramenta comercial em uso para visualização geográfica e priorização de clientes e oportunidades, com carregamento de dados otimizado por área visível.',
+        'A rota que levava cerca de 30 minutos passou a ser montada em 3 a 5 minutos pelo próprio vendedor, sem depender de uma pessoa com foco nisso. A empresa ganhou uma nova fonte de leads com escolas que nunca tinham sido mapeadas, e o gestor passou a ver a carteira de clientes por vendedor e por região num só mapa.',
     },
     {
       id: 3,
