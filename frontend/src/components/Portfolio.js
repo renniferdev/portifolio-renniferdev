@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import GalleryModal from './GalleryModal';
 import CaseStudyModal from './CaseStudyModal';
+import { useLang } from '../i18n';
+import { localizeProject } from '../data/projects.en';
 
 function Portfolio() {
+  const { lang, t } = useLang();
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [galleryProject, setGalleryProject] = useState(null);
   const [isCaseOpen, setIsCaseOpen] = useState(false);
@@ -181,11 +184,12 @@ function Portfolio() {
       title: 'Mapa Comercial e Inteligência Geográfica',
       description:
         'Desenvolvimento de mapa web e mobile integrado ao Bitrix24. Visualização de clientes, escolas, prefeituras, empresas e oportunidades comerciais. Filtros por responsável, etapa do funil e localização. Criação e organização de rotas comerciais. Otimização do carregamento de pins por área visível, paginação, cache e carregamento sob demanda. Integração de diferentes bases de dados com geolocalização.',
-      image: '/img/mapa/1.jpeg',
+      image: '/img/mapa/1.webp',
+      imageSize: { width: 1600, height: 772 },
       tags: ['React', 'React Native', 'Node.js', 'Bitrix24', 'Mapas'],
       images: [
         {
-          src: '/img/mapa/1.jpeg',
+          src: '/img/mapa/1.webp',
           caption: {
             title: 'Mapa Comercial com Inteligência Geográfica',
             paragraphs: [
@@ -195,7 +199,7 @@ function Portfolio() {
           },
         },
         {
-          src: '/img/mapa/2.jpeg',
+          src: '/img/mapa/2.webp',
           caption: {
             title: 'Navegação Comercial Orientada por Localização',
             paragraphs: [
@@ -205,7 +209,7 @@ function Portfolio() {
           },
         },
         {
-          src: '/img/mapa/3.jpeg',
+          src: '/img/mapa/3.webp',
           caption: {
             title: 'Criação e Compartilhamento de Rotas Comerciais',
             paragraphs: [
@@ -215,7 +219,7 @@ function Portfolio() {
           },
         },
         {
-          src: '/img/mapa/4.jpeg',
+          src: '/img/mapa/4.webp',
           caption: {
             title: 'Backend Otimizado com Carregamento Geográfico Sob Demanda',
             paragraphs: [
@@ -226,7 +230,7 @@ function Portfolio() {
           },
         },
         {
-          src: '/img/mapa/5.jpeg',
+          src: '/img/mapa/5.webp',
           caption: {
             title: 'Painel de Diagnóstico e Qualidade dos Dados do Mapa',
             paragraphs: [
@@ -236,7 +240,10 @@ function Portfolio() {
           },
         },
       ],
-      badge: { icon: 'uil uil-share-alt', text: 'Integração com Bitrix24' },
+      badges: [
+        { icon: 'uil uil-briefcase-alt', text: 'Projeto profissional · Allcanci' },
+        { icon: 'uil uil-share-alt', text: 'Integração com Bitrix24' },
+      ],
       problem:
         'A equipe comercial lidava com clientes, escolas, prefeituras e empresas dispersos geograficamente, com dificuldade de visualizar e priorizar oportunidades por região e responsável.',
       solution:
@@ -257,11 +264,13 @@ function Portfolio() {
       title: 'Simulador de Orçamentos e Automação de Documentos',
       description:
         'Desenvolvimento de sistema de PDV e simulação de propostas. Uso em feiras, eventos e operações comerciais. Formulários inteligentes com cálculos automáticos e regras de negócio. Automação da geração e do preenchimento de contratos, propostas e documentos corporativos em Python. Redução de erros manuais e tarefas repetitivas no fluxo comercial.',
-      image: '/img/simulador/1.png',
+      image: '/img/simulador/1.webp',
+      imageSize: { width: 1600, height: 786 },
       tags: ['React', 'Python', 'Automação', 'PDV'],
+      badges: [{ icon: 'uil uil-briefcase-alt', text: 'Projeto profissional · Allcanci' }],
       images: [
         {
-          src: '/img/simulador/1.png',
+          src: '/img/simulador/1.webp',
           caption: {
             title: 'Simulador de Orçamentos e Dimensionamento Comercial',
             paragraphs: [
@@ -271,7 +280,7 @@ function Portfolio() {
           },
         },
         {
-          src: '/img/simulador/2.png',
+          src: '/img/simulador/2.webp',
           caption: {
             title: 'Pesquisa e Integração com a Base de Clientes',
             paragraphs: [
@@ -281,7 +290,7 @@ function Portfolio() {
           },
         },
         {
-          src: '/img/simulador/3.png',
+          src: '/img/simulador/3.webp',
           caption: {
             title: 'Preenchimento Automático e Cálculos Inteligentes',
             paragraphs: [
@@ -291,7 +300,7 @@ function Portfolio() {
           },
         },
         {
-          src: '/img/simulador/4.png',
+          src: '/img/simulador/4.webp',
           caption: {
             title: 'Geração Automática do Orçamento Comercial',
             paragraphs: [
@@ -318,10 +327,13 @@ function Portfolio() {
       title: 'Allcanci — Gestão Escolar',
       description:
         'Aplicativo desenvolvido para facilitar a gestão escolar, com monitoramento em tempo real de equipamentos, relatórios de consumo e desempenho, e acesso rápido e seguro a informações essenciais para escolas e usuários autorizados. Publicado oficialmente na Google Play Store.',
-      image: '/img/allcanci.PNG',
+      image: '/img/allcanci.webp',
       imageSize: { width: 898, height: 823 },
       tags: ['React Native', 'TypeScript', 'Tailwind CSS', 'AWS'],
-      badge: { icon: 'uil uil-android', text: 'Publicado na Google Play' },
+      badges: [
+        { icon: 'uil uil-briefcase-alt', text: 'Projeto profissional · Allcanci' },
+        { icon: 'uil uil-android', text: 'Publicado na Google Play' },
+      ],
       problem:
         'Escolas precisavam de mais visibilidade sobre o estado dos equipamentos e do consumo, com informações dispersas e acesso pouco seguro aos dados de gestão.',
       solution:
@@ -337,7 +349,12 @@ function Portfolio() {
     },
   ];
 
-  const [featuredProject, ...gridProjects] = projects;
+  // Projetos profissionais primeiro (o primeiro da lista vira o destaque)
+  const displayOrder = [2, 3, 1, 5, 4];
+  const getProject = (id) => localizeProject(projects.find((p) => p.id === id), lang);
+  const [featuredProject, ...gridProjects] = displayOrder.map(getProject);
+  const gallery = galleryProject && getProject(galleryProject.id);
+  const caseStudy = caseProject && getProject(caseProject.id);
 
   const getBadges = (project) =>
     project.badges || (project.badge ? [project.badge] : []);
@@ -351,7 +368,7 @@ function Portfolio() {
           rel="noopener noreferrer"
           className={linkClass}
         >
-          Ver demo
+          {t({ pt: 'Ver demo', en: 'Live demo' })}
           <i className="uil uil-external-link-alt" aria-hidden="true"></i>
         </a>
         <a
@@ -360,7 +377,7 @@ function Portfolio() {
           rel="noopener noreferrer"
           className={linkClass}
         >
-          Código no GitHub
+          {t({ pt: 'Código no GitHub', en: 'Code on GitHub' })}
           <i className="uil uil-github" aria-hidden="true"></i>
         </a>
       </>
@@ -374,10 +391,10 @@ function Portfolio() {
         </strong>
         <span>{project.demoLogin.text}</span>
         <span className="portfolio__login-cred">
-          E-mail: <code>{project.demoLogin.email}</code>
+          {t({ pt: 'E-mail', en: 'Email' })}: <code>{project.demoLogin.email}</code>
         </span>
         <span className="portfolio__login-cred">
-          Senha: <code>{project.demoLogin.password}</code>
+          {t({ pt: 'Senha', en: 'Password' })}: <code>{project.demoLogin.password}</code>
         </span>
         <a
           href={project.demoLogin.url}
@@ -385,7 +402,7 @@ function Portfolio() {
           rel="noopener noreferrer"
           className="portfolio__link"
         >
-          Entrar no painel
+          {t({ pt: 'Entrar no painel', en: 'Open dashboard' })}
           <i className="uil uil-external-link-alt" aria-hidden="true"></i>
         </a>
       </div>
@@ -425,9 +442,11 @@ function Portfolio() {
   return (
     <section className="portfolio section" id="portfolio">
       <div className="section__header">
-        <span className="section__eyebrow">meus_projetos</span>
-        <h2 className="section__title">Projetos</h2>
-        <span className="section__subtitle">Produtos e soluções desenvolvidos</span>
+        <span className="section__eyebrow">{t({ pt: 'meus_projetos', en: 'my_projects' })}</span>
+        <h2 className="section__title">{t({ pt: 'Projetos', en: 'Projects' })}</h2>
+        <span className="section__subtitle">
+          {t({ pt: 'Produtos e soluções desenvolvidos', en: 'Products and solutions I have built' })}
+        </span>
       </div>
 
       <div className="portfolio__container container">
@@ -452,7 +471,7 @@ function Portfolio() {
                 onClick={() => openCaseStudy(featuredProject)}
                 className="button button--link button--flex"
               >
-                Ver mais
+                {t({ pt: 'Ver mais', en: 'Learn more' })}
                 <i className="uil uil-arrow-right button__icon"></i>
               </button>
 
@@ -464,7 +483,7 @@ function Portfolio() {
                   }}
                   className="button button--link button--flex"
                 >
-                  Ver imagens
+                  {t({ pt: 'Ver imagens', en: 'View images' })}
                   <i className="uil uil-arrow-right button__icon"></i>
                 </button>
               )}
@@ -504,7 +523,7 @@ function Portfolio() {
                     onClick={() => openCaseStudy(project)}
                     className="portfolio__gallery-btn"
                   >
-                    Ver mais
+                    {t({ pt: 'Ver mais', en: 'Learn more' })}
                     <i className="uil uil-arrow-right"></i>
                   </button>
 
@@ -516,7 +535,7 @@ function Portfolio() {
                       }}
                       className="portfolio__gallery-btn"
                     >
-                      Ver imagens
+                      {t({ pt: 'Ver imagens', en: 'View images' })}
                       <i className="uil uil-arrow-right"></i>
                     </button>
                   )}
@@ -533,20 +552,20 @@ function Portfolio() {
         </div>
       </div>
 
-      {galleryProject && (
+      {gallery && (
         <GalleryModal
           isOpen={isGalleryOpen}
           onClose={() => setIsGalleryOpen(false)}
-          title={galleryProject.title}
-          images={galleryProject.images}
+          title={gallery.title}
+          images={gallery.images}
         />
       )}
 
-      {caseProject && (
+      {caseStudy && (
         <CaseStudyModal
           isOpen={isCaseOpen}
           onClose={() => setIsCaseOpen(false)}
-          project={caseProject}
+          project={caseStudy}
         />
       )}
     </section>

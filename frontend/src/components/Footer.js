@@ -1,6 +1,8 @@
 import React from 'react';
+import { useLang } from '../i18n';
 
 function Footer() {
+  const { t } = useLang();
   const year = new Date().getFullYear();
 
   return (
@@ -9,19 +11,21 @@ function Footer() {
         <div className="footer__container container grid">
           <div>
             <h1 className="footer__title">&lt;/Rennifer&gt;</h1>
-            <span className="footer__subtitle">Desenvolvedor Full Stack</span>
+            <span className="footer__subtitle">
+              {t({ pt: 'Desenvolvedor Full Stack', en: 'Full Stack Developer' })}
+            </span>
             <span className="footer__stack">React.js • React Native • Node.js • TypeScript</span>
           </div>
 
           <ul className="footer__links">
             <li>
               <a href="#portfolio" className="footer__link">
-                Portfólio
+                {t({ pt: 'Portfólio', en: 'Portfolio' })}
               </a>
             </li>
             <li>
               <a href="#contact" className="footer__link">
-                Fale comigo
+                {t({ pt: 'Fale comigo', en: 'Get in touch' })}
               </a>
             </li>
           </ul>
@@ -64,7 +68,8 @@ function Footer() {
           </div>
 
           <p className="footer__copy">
-            &#169; {year} Rennifer Teixeira. Todos os direitos reservados.
+            &#169; {year} Rennifer Teixeira.{' '}
+            {t({ pt: 'Todos os direitos reservados.', en: 'All rights reserved.' })}
           </p>
         </div>
       </div>

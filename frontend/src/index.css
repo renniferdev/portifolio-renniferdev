@@ -271,8 +271,8 @@ code,
 
 .nav__list {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(6, auto);
+  gap: 1.5rem;
   align-items: center;
 }
 
@@ -415,6 +415,34 @@ body.dark-theme .scroll-header {
 
 .change-theme:hover {
   color: var(--accent);
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: transparent;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-faint);
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.lang-switch:hover {
+  border-color: var(--accent);
+}
+
+.lang-switch__opt--active {
+  color: var(--accent);
+}
+
+.lang-switch__sep {
+  opacity: 0.5;
 }
 
 /*==================== HOME ====================*/
@@ -957,6 +985,97 @@ body.dark-theme .scroll-header {
 .about__education-period {
   font-size: var(--small-font-size);
   color: var(--ink-faint);
+}
+
+/*==================== EXPERIENCE ====================*/
+.experience__list {
+  max-width: 860px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.experience__list::before {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: var(--border-color);
+}
+
+.experience__item {
+  position: relative;
+}
+
+.experience__dot {
+  position: absolute;
+  left: -1.75rem;
+  top: 1.35rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--border-color);
+  border: 3px solid var(--bg);
+  box-sizing: content-box;
+  transform: translateX(-0.05rem);
+}
+
+.experience__dot--current {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.experience__card {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.experience__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.25rem 1rem;
+}
+
+.experience__role {
+  font-size: var(--h3-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.experience__company {
+  font-size: var(--small-font-size);
+  color: var(--accent);
+  font-weight: var(--font-medium, 500);
+}
+
+.experience__period {
+  font-size: var(--small-font-size);
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.experience__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+  color: var(--ink-soft);
+  font-size: var(--small-font-size);
+  line-height: 1.55;
 }
 
 /*==================== SKILLS ====================*/

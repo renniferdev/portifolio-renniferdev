@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
+import { useLang } from '../i18n';
 
 function CaseStudyModal({ isOpen, onClose, project }) {
+  const { t } = useLang();
   useEffect(() => {
     if (!isOpen) return;
 
@@ -35,7 +37,7 @@ function CaseStudyModal({ isOpen, onClose, project }) {
           <button
             className="case-modal__close"
             onClick={onClose}
-            aria-label="Fechar detalhes do projeto"
+            aria-label={t({ pt: 'Fechar detalhes do projeto', en: 'Close project details' })}
           >
             <i className="uil uil-times"></i>
           </button>
@@ -63,27 +65,27 @@ function CaseStudyModal({ isOpen, onClose, project }) {
           </div>
 
           <section className="case-modal__section">
-            <h4 className="case-modal__section-title">Sobre o projeto</h4>
+            <h4 className="case-modal__section-title">{t({ pt: 'Sobre o projeto', en: 'About the project' })}</h4>
             <p className="case-modal__section-text">{project.description}</p>
           </section>
 
           {project.problem && (
             <section className="case-modal__section">
-              <h4 className="case-modal__section-title">Problema</h4>
+              <h4 className="case-modal__section-title">{t({ pt: 'Problema', en: 'Problem' })}</h4>
               <p className="case-modal__section-text">{project.problem}</p>
             </section>
           )}
 
           {project.solution && (
             <section className="case-modal__section">
-              <h4 className="case-modal__section-title">Solução</h4>
+              <h4 className="case-modal__section-title">{t({ pt: 'Solução', en: 'Solution' })}</h4>
               <p className="case-modal__section-text">{project.solution}</p>
             </section>
           )}
 
           {project.features && project.features.length > 0 && (
             <section className="case-modal__section">
-              <h4 className="case-modal__section-title">Funcionalidades</h4>
+              <h4 className="case-modal__section-title">{t({ pt: 'Funcionalidades', en: 'Features' })}</h4>
               <ul className="case-modal__features">
                 {project.features.map((feature) => (
                   <li key={feature}>{feature}</li>
@@ -94,7 +96,7 @@ function CaseStudyModal({ isOpen, onClose, project }) {
 
           {project.result && (
             <section className="case-modal__section">
-              <h4 className="case-modal__section-title">Resultado</h4>
+              <h4 className="case-modal__section-title">{t({ pt: 'Resultado', en: 'Result' })}</h4>
               <p className="case-modal__section-text">{project.result}</p>
             </section>
           )}
