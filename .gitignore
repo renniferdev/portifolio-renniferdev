@@ -36,3 +36,6 @@ Thumbs.db
 node_modules/
 build/
 .env
+
+# Material de origem dos projetos (não versionar)
+_material/
