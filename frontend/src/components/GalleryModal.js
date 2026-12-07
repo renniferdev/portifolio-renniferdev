@@ -127,8 +127,11 @@ function GalleryModal({ isOpen, onClose, title, images }) {
 
             <img
               src={current.src}
-              alt={current.caption?.title ? `${title} - ${current.caption.title}` : `${title} - imagem ${currentIndex + 1}`}
+              alt={current.alt || (current.caption?.title ? `${title} - ${current.caption.title}` : `${title} - imagem ${currentIndex + 1}`)}
               className="gallery-modal__img"
+              width={current.width}
+              height={current.height}
+              loading="lazy"
             />
 
             {items.length > 1 && (

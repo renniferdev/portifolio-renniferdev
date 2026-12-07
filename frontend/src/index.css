@@ -1176,6 +1176,62 @@ body.dark-theme .portfolio__tag {
   color: var(--accent);
 }
 
+.portfolio__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+.portfolio__login {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--accent);
+  border-radius: 0.6rem;
+  background: var(--accent-soft);
+  font-size: var(--small-font-size);
+  color: var(--ink);
+}
+
+.portfolio__login-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent-strong);
+}
+
+body.dark-theme .portfolio__login-title {
+  color: var(--accent);
+}
+
+.portfolio__login-cred code {
+  font-family: var(--mono-font);
+  font-size: var(--smaller-font-size);
+  word-break: break-all;
+  user-select: all;
+}
+
+.portfolio__note {
+  font-size: var(--smaller-font-size);
+  color: var(--ink-faint);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.portfolio__img--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 3.5rem;
+}
+
+body.dark-theme .portfolio__img--placeholder {
+  color: var(--accent);
+}
+
 /* Grid dos demais projetos */
 .portfolio__grid {
   display: grid;

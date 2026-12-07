@@ -15,6 +15,168 @@ function Portfolio() {
 
   const projects = [
     {
+      id: 5,
+      title: 'Sistema de Agendamento',
+      description:
+        'Agenda online para barbearias, salões e qualquer negócio que atende por horário marcado. Cada loja ganha uma página própria de agendamento, onde o cliente escolhe serviço, dia e horário livre pelo celular. O dono acompanha a agenda e os clientes em um painel, e o sistema não deixa o mesmo horário ser reservado duas vezes.',
+      image: '/img/projetos/agendamento/agenda-do-dono.webp',
+      imageSize: { width: 1280, height: 900 },
+      imageAlt:
+        'Painel do dono da loja com a lista de agendamentos do dia, mostrando cliente, serviço, status e botão para cancelar',
+      tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Tailwind CSS'],
+      badges: [{ icon: 'uil uil-user', text: 'Projeto pessoal' }],
+      links: {
+        demo: 'https://agendamento-rt.vercel.app/recrutador',
+        github: 'https://github.com/renniferdev/agendamento',
+      },
+      demoNote:
+        'A demo está em hospedagem gratuita: o primeiro acesso pode levar cerca de 1 minuto.',
+      demoLogin: {
+        title: 'Acesso para recrutadores',
+        text: 'Entre no painel do dono da loja com este login de demonstração:',
+        url: 'https://agendamento-rt.vercel.app/login',
+        email: 'recrutadortest@gmail.com',
+        password: 'Rr120505*',
+      },
+      images: [
+        {
+          src: '/img/projetos/agendamento/agenda-do-dono.webp',
+          width: 1280,
+          height: 900,
+          alt: 'Painel do dono da loja com a lista de agendamentos do dia, mostrando cliente, serviço, status e botão para cancelar',
+          caption: {
+            title: 'Agenda do dono',
+            paragraphs: [
+              'Agendamentos por dia, com cliente, serviço, status e a opção de cancelar.',
+            ],
+          },
+        },
+        {
+          src: '/img/projetos/agendamento/novo-agendamento.webp',
+          width: 1280,
+          height: 1250,
+          alt: 'Formulário de novo agendamento no painel, com busca de cliente já cadastrado, serviço, dias e horários livres',
+          caption: {
+            title: 'Novo agendamento pelo dono',
+            paragraphs: [
+              'O dono marca o horário para quem ligou ou chegou, com busca do cliente por nome.',
+            ],
+          },
+        },
+        {
+          src: '/img/projetos/agendamento/pagina-do-cliente-celular.webp',
+          width: 780,
+          height: 3094,
+          alt: 'Página de agendamento no celular, com serviços, dias, horários livres e botão de confirmar agendamento',
+          caption: {
+            title: 'Página do cliente no celular',
+            paragraphs: [
+              'Serviço, dia e horário escolhidos na mesma tela, com as cores da loja e sem instalar nada.',
+            ],
+          },
+        },
+        {
+          src: '/img/projetos/agendamento/clientes-da-loja.webp',
+          width: 1280,
+          height: 900,
+          alt: 'Lista de clientes da loja com telefone, e-mail, busca e botão para copiar e-mails',
+          caption: {
+            title: 'Clientes da loja',
+            paragraphs: ['Contato de cada cliente, busca e cópia dos e-mails.'],
+          },
+        },
+        {
+          src: '/img/projetos/agendamento/area-da-plataforma.webp',
+          width: 1280,
+          height: 900,
+          alt: 'Área da plataforma com a lista de lojas, seus status e botões para liberar ou bloquear',
+          caption: {
+            title: 'Área da plataforma',
+            paragraphs: [
+              'O dono do sistema libera ou bloqueia cada loja e consulta os clientes dela.',
+            ],
+          },
+        },
+      ],
+      problem:
+        'Barbearias e salões ainda marcam horário por mensagem e caderno: o cliente espera resposta, o dono confere a agenda à mão e dois clientes acabam no mesmo horário.',
+      solution:
+        'Cada loja ganha um link (e um QR Code para imprimir). O cliente escolhe serviço, dia e horário livre pelo celular, e o dono acompanha agenda e clientes em um painel. Um mesmo sistema atende várias lojas, cada uma enxergando só os próprios dados.',
+      features: [
+        'Um horário nunca é reservado duas vezes, mesmo com vários clientes tentando ao mesmo tempo',
+        'Sistema multi-loja: uma instalação atende várias lojas, com dados isolados entre elas',
+        'Página pública por loja, com QR Code para imprimir',
+        'Painel do dono com serviços, horários, agendamentos e clientes',
+        '91 testes automatizados, com integração contínua no GitHub Actions',
+      ],
+      result:
+        'Projeto de portfólio publicado em produção (Vercel, Render e Neon). Os dados da demonstração são fictícios.',
+    },
+    {
+      id: 4,
+      title: 'PósObra Hub',
+      description:
+        'Central de assistência técnica e vistorias pós-entrega, com SLA, painel gerencial e classificação automática de chamados. Cada chamado recebe um prazo calculado pela categoria e pela urgência, e o texto do cliente gera uma sugestão de categoria e prioridade. Os dados da demonstração são fictícios.',
+      image: '/img/projetos/posobra/painel.webp',
+      imageSize: { width: 1200, height: 1809 },
+      imagePosition: 'top',
+      imageAlt:
+        'Painel gerencial do PósObra Hub com indicadores de chamados, gráficos por status, categoria e empreendimento e lista de chamados vencendo em 24 horas',
+      tags: ['Laravel', 'Livewire', 'Tailwind CSS', 'SQL Server', 'PostgreSQL', 'Python', 'Docker'],
+      badges: [{ icon: 'uil uil-user', text: 'Projeto pessoal' }],
+      links: {
+        demo: 'https://posobra-hub.onrender.com',
+        github: 'https://github.com/renniferdev/posobra-hub',
+      },
+      demoNote:
+        'A demo está em hospedagem gratuita: o primeiro acesso pode levar cerca de 1 minuto.',
+      images: [
+        {
+          src: '/img/projetos/posobra/painel.webp',
+          width: 1200,
+          height: 1809,
+          alt: 'Painel gerencial do PósObra Hub com indicadores de chamados, gráficos por status, categoria e empreendimento e lista de chamados vencendo em 24 horas',
+          caption: {
+            title: 'Painel gerencial',
+            paragraphs: [
+              'Indicadores, gráficos e a lista dos chamados que vencem nas próximas 24 horas.',
+            ],
+          },
+        },
+        {
+          src: '/img/projetos/posobra/lista-chamados.webp',
+          width: 1200,
+          height: 760,
+          alt: 'Lista de chamados com busca, filtros de status, prioridade, categoria e empreendimento, e situação do SLA em cada linha',
+          caption: {
+            title: 'Lista de chamados',
+            paragraphs: ['Busca, filtros e situação do SLA em cada linha.'],
+          },
+        },
+        {
+          src: '/img/projetos/posobra/auditoria-usuarios.webp',
+          width: 1200,
+          height: 760,
+          alt: 'Tela de auditoria de usuários mostrando quando, quem fez, o que foi feito e em quem',
+          caption: {
+            title: 'Auditoria de usuários',
+            paragraphs: ['Registro de quem fez o quê, em quem e quando.'],
+          },
+        },
+      ],
+      problem:
+        'Depois da entrega das obras, milhares de solicitações chegam por canais diferentes e vivem em planilhas. Chamados urgentes esperam na mesma fila dos simples e os prazos de atendimento são controlados à mão.',
+      solution:
+        'O PósObra Hub centraliza os chamados em um só lugar. Cada chamado ganha um prazo (SLA) calculado pela categoria e pela urgência, o texto do cliente gera uma sugestão de categoria e prioridade, e o gestor acompanha o que está vencido ou vencendo em um painel.',
+      features: [
+        'SLA calculado pela categoria e pela prioridade do chamado',
+        'Painel gerencial com filtros de período e empreendimento, e comparação com o período anterior',
+        'Três perfis (gestor, atendente e técnico) com controle de acesso: o técnico vê só os chamados da própria equipe',
+        'Sugestão automática de categoria e prioridade, com serviço em Python (FastAPI) e plano B em PHP',
+        '347 testes automatizados com Pest',
+      ],
+    },
+    {
       id: 2,
       title: 'Mapa Comercial e Inteligência Geográfica',
       description:
@@ -157,6 +319,7 @@ function Portfolio() {
       description:
         'Aplicativo desenvolvido para facilitar a gestão escolar, com monitoramento em tempo real de equipamentos, relatórios de consumo e desempenho, e acesso rápido e seguro a informações essenciais para escolas e usuários autorizados. Publicado oficialmente na Google Play Store.',
       image: '/img/allcanci.PNG',
+      imageSize: { width: 898, height: 823 },
       tags: ['React Native', 'TypeScript', 'Tailwind CSS', 'AWS'],
       badge: { icon: 'uil uil-android', text: 'Publicado na Google Play' },
       problem:
@@ -176,6 +339,89 @@ function Portfolio() {
 
   const [featuredProject, ...gridProjects] = projects;
 
+  const getBadges = (project) =>
+    project.badges || (project.badge ? [project.badge] : []);
+
+  const renderLinks = (project, linkClass) =>
+    project.links ? (
+      <>
+        <a
+          href={project.links.demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+        >
+          Ver demo
+          <i className="uil uil-external-link-alt" aria-hidden="true"></i>
+        </a>
+        <a
+          href={project.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+        >
+          Código no GitHub
+          <i className="uil uil-github" aria-hidden="true"></i>
+        </a>
+      </>
+    ) : null;
+
+  const renderDemoLogin = (project) =>
+    project.demoLogin ? (
+      <div className="portfolio__login" role="note">
+        <strong className="portfolio__login-title">
+          <i className="uil uil-key-skeleton" aria-hidden="true"></i> {project.demoLogin.title}
+        </strong>
+        <span>{project.demoLogin.text}</span>
+        <span className="portfolio__login-cred">
+          E-mail: <code>{project.demoLogin.email}</code>
+        </span>
+        <span className="portfolio__login-cred">
+          Senha: <code>{project.demoLogin.password}</code>
+        </span>
+        <a
+          href={project.demoLogin.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="portfolio__link"
+        >
+          Entrar no painel
+          <i className="uil uil-external-link-alt" aria-hidden="true"></i>
+        </a>
+      </div>
+    ) : null;
+
+  const renderBadges = (project, className) => {
+    const badges = getBadges(project);
+    if (badges.length === 0) return null;
+    return (
+      <div className="portfolio__badges">
+        {badges.map((b) => (
+          <span key={b.text} className={className}>
+            <i className={b.icon} aria-hidden="true"></i> {b.text}
+          </span>
+        ))}
+      </div>
+    );
+  };
+
+  const renderImage = (project, className) =>
+    project.image ? (
+      <img
+        src={project.image}
+        alt={project.imageAlt || project.title}
+        className={className}
+        width={project.imageSize?.width}
+        height={project.imageSize?.height}
+        style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
+        loading="lazy"
+      />
+    ) : (
+      <div className={`${className} portfolio__img--placeholder`} aria-hidden="true">
+        <i className={project.icon}></i>
+      </div>
+    );
+
   return (
     <section className="portfolio section" id="portfolio">
       <div className="section__header">
@@ -187,18 +433,9 @@ function Portfolio() {
       <div className="portfolio__container container">
         {/* Projeto em destaque */}
         <div className="portfolio__featured">
-          <img
-            src={featuredProject.image}
-            alt={featuredProject.title}
-            className="portfolio__featured-img"
-            loading="lazy"
-          />
+          {renderImage(featuredProject, 'portfolio__featured-img')}
           <div className="portfolio__featured-data">
-            {featuredProject.badge && (
-              <span className="portfolio__featured-tag">
-                <i className={featuredProject.badge.icon}></i> {featuredProject.badge.text}
-              </span>
-            )}
+            {renderBadges(featuredProject, 'portfolio__featured-tag')}
             <h3 className="portfolio__featured-title">{featuredProject.title}</h3>
             <p className="portfolio__featured-description">
               {featuredProject.description}
@@ -231,7 +468,13 @@ function Portfolio() {
                   <i className="uil uil-arrow-right button__icon"></i>
                 </button>
               )}
+
+              {renderLinks(featuredProject, 'portfolio__link')}
             </div>
+            {renderDemoLogin(featuredProject)}
+            {featuredProject.demoNote && (
+              <p className="portfolio__note">{featuredProject.demoNote}</p>
+            )}
           </div>
         </div>
 
@@ -239,19 +482,10 @@ function Portfolio() {
         <div className="portfolio__grid">
           {gridProjects.map((project) => (
             <div key={project.id} className="portfolio__content">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="portfolio__img"
-                loading="lazy"
-              />
+              {renderImage(project, 'portfolio__img')}
 
               <div className="portfolio__data">
-                {project.badge && (
-                  <span className="portfolio__card-badge">
-                    <i className={project.badge.icon}></i> {project.badge.text}
-                  </span>
-                )}
+                {renderBadges(project, 'portfolio__card-badge')}
 
                 <h3 className="portfolio__title">{project.title}</h3>
 
@@ -286,7 +520,13 @@ function Portfolio() {
                       <i className="uil uil-arrow-right"></i>
                     </button>
                   )}
+
+                  {renderLinks(project, 'portfolio__link')}
                 </div>
+                {renderDemoLogin(project)}
+                {project.demoNote && (
+                  <p className="portfolio__note">{project.demoNote}</p>
+                )}
               </div>
             </div>
           ))}

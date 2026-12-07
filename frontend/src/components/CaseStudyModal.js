@@ -43,7 +43,15 @@ function CaseStudyModal({ isOpen, onClose, project }) {
 
         <div className="case-modal__body">
           {project.image && (
-            <img src={project.image} alt={project.title} className="case-modal__img" loading="lazy" />
+            <img
+              src={project.image}
+              alt={project.imageAlt || project.title}
+              className="case-modal__img"
+              width={project.imageSize?.width}
+              height={project.imageSize?.height}
+              style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
+              loading="lazy"
+            />
           )}
 
           <div className="case-modal__tags">
