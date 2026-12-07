@@ -1,7 +1,7 @@
 # 💻 Portfólio - Desenvolvedor Full Stack Júnior
 
 <div align="center">
-  <img src="./frontend/public/img/renniferamarelo.jpg" alt="Rennifer Teixeira - Desenvolvedor Full Stack" width="200" style="border-radius: 50%; border: 3px solid #FFD700;">
+  <img src="./frontend/public/img/avatar.png" alt="Rennifer Teixeira - Desenvolvedor Full Stack" width="200">
   
   **Rennifer Teixeira**  
   *Desenvolvedor Full Stack Júnior | JavaScript | React | Node.js*
