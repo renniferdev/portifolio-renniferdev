@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { useLang } from '../i18n';
 
 function GalleryModal({ isOpen, onClose, title, images }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMaximized, setIsMaximized] = useState(false);
   const touchStartX = useRef(null);
+  const { t } = useLang();
 
   const items = (images || []).map((item) =>
     typeof item === 'string' ? { src: item } : item
@@ -83,7 +85,7 @@ function GalleryModal({ isOpen, onClose, title, images }) {
             <button
               className="gallery-modal__close"
               onClick={onClose}
-              aria-label="Fechar galeria"
+              aria-label={t({ pt: 'Fechar galeria', en: 'Close gallery' })}
             >
               <i className="uil uil-times"></i>
             </button>
@@ -100,7 +102,7 @@ function GalleryModal({ isOpen, onClose, title, images }) {
               <button
                 className="gallery-modal__close gallery-modal__close--floating"
                 onClick={onClose}
-                aria-label="Fechar galeria"
+                aria-label={t({ pt: 'Fechar galeria', en: 'Close gallery' })}
               >
                 <i className="uil uil-times"></i>
               </button>
@@ -109,7 +111,11 @@ function GalleryModal({ isOpen, onClose, title, images }) {
             <button
               className="gallery-modal__maximize"
               onClick={() => setIsMaximized((prev) => !prev)}
-              aria-label={isMaximized ? 'Restaurar tamanho da imagem' : 'Maximizar imagem'}
+              aria-label={
+                isMaximized
+                  ? t({ pt: 'Restaurar tamanho da imagem', en: 'Restore image size' })
+                  : t({ pt: 'Maximizar imagem', en: 'Maximize image' })
+              }
               aria-pressed={isMaximized}
             >
               <i className={`uil ${isMaximized ? 'uil-compress-alt' : 'uil-expand-alt'}`}></i>
@@ -119,7 +125,7 @@ function GalleryModal({ isOpen, onClose, title, images }) {
               <button
                 className="gallery-modal__nav gallery-modal__nav--prev"
                 onClick={goToPrev}
-                aria-label="Imagem anterior"
+                aria-label={t({ pt: 'Imagem anterior', en: 'Previous image' })}
               >
                 <i className="uil uil-angle-left-b"></i>
               </button>
@@ -127,7 +133,7 @@ function GalleryModal({ isOpen, onClose, title, images }) {
 
             <img
               src={current.src}
-              alt={current.alt || (current.caption?.title ? `${title} - ${current.caption.title}` : `${title} - imagem ${currentIndex + 1}`)}
+              alt={current.alt || (current.caption?.title ? `${title} - ${current.caption.title}` : `${title} - ${t({ pt: 'imagem', en: 'image' })} ${currentIndex + 1}`)}
               className="gallery-modal__img"
               width={current.width}
               height={current.height}
@@ -138,7 +144,7 @@ function GalleryModal({ isOpen, onClose, title, images }) {
               <button
                 className="gallery-modal__nav gallery-modal__nav--next"
                 onClick={goToNext}
-                aria-label="Próxima imagem"
+                aria-label={t({ pt: 'Próxima imagem', en: 'Next image' })}
               >
                 <i className="uil uil-angle-right-b"></i>
               </button>
@@ -147,7 +153,7 @@ function GalleryModal({ isOpen, onClose, title, images }) {
 
           {items.length > 1 && !isMaximized && (
             <div className="gallery-modal__indicator">
-              {currentIndex + 1} de {items.length}
+              {currentIndex + 1} {t({ pt: 'de', en: 'of' })} {items.length}
             </div>
           )}
 
@@ -157,7 +163,7 @@ function GalleryModal({ isOpen, onClose, title, images }) {
                 <h4 className="gallery-modal__caption-title">{current.caption.title}</h4>
               )}
               {current.caption.paragraphs?.map((paragraph, i) => {
-                const match = paragraph.match(/^(Valor gerado:)\s*(.*)$/);
+                const match = paragraph.match(/^(Valor gerado:|Value delivered:)\s*(.*)$/);
                 return (
                   <p key={i} className="gallery-modal__caption-text">
                     {match ? (

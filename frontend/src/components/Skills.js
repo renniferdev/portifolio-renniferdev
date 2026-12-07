@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
+import { useLang } from '../i18n';
 
 function Skills() {
+  const { t } = useLang();
   const [activeCategory, setActiveCategory] = useState(0);
 
   const groupedCategories = [
     {
-      name: 'Linguagens',
+      name: t({ pt: 'Linguagens', en: 'Languages' }),
       icon: 'uil uil-brackets-curly',
       technologies: [
         { name: 'JavaScript', icon: 'devicon-javascript-plain colored' },
@@ -37,7 +39,7 @@ function Skills() {
       ],
     },
     {
-      name: 'Banco de Dados',
+      name: t({ pt: 'Banco de Dados', en: 'Databases' }),
       icon: 'uil uil-database',
       technologies: [
         { name: 'PostgreSQL', icon: 'devicon-postgresql-plain colored' },
@@ -58,7 +60,7 @@ function Skills() {
       ],
     },
     {
-      name: 'Ferramentas & Integrações',
+      name: t({ pt: 'Ferramentas & Integrações', en: 'Tools & Integrations' }),
       icon: 'uil uil-wrench',
       technologies: [
         { name: 'Bling', icon: 'uil uil-invoice' },
@@ -70,9 +72,9 @@ function Skills() {
   return (
     <div className="technologies section" id="softskills">
       <span className="section__eyebrow" style={{ textAlign: 'center' }}>
-        minhas_tecnologias
+        {t({ pt: 'minhas_tecnologias', en: 'my_tech_stack' })}
       </span>
-      <h2 className="technologies__title">Stack técnica</h2>
+      <h2 className="technologies__title">{t({ pt: 'Stack técnica', en: 'Tech stack' })}</h2>
 
       <div className="skills__tabs" role="tablist">
         {groupedCategories.map((category, index) => (

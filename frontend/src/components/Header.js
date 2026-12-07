@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useLang } from '../i18n';
 
 function Header() {
+  const { lang, setLang, t } = useLang();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState('home');
   const menuRef = useRef(null);
@@ -152,7 +154,7 @@ function Header() {
                 className={`nav__link ${activeLink === 'home' ? 'active-link' : ''}`}
                 onClick={(e) => handleLinkClick('home', e)}
               >
-                <i className="uil uil-estate nav__icon"></i> Início
+                <i className="uil uil-estate nav__icon"></i> {t({ pt: 'Início', en: 'Home' })}
               </a>
             </li>
             <li className="nav__item">
@@ -161,7 +163,17 @@ function Header() {
                 className={`nav__link ${activeLink === 'about' ? 'active-link' : ''}`}
                 onClick={(e) => handleLinkClick('about', e)}
               >
-                <i className="uil uil-user nav__icon"></i> Sobre
+                <i className="uil uil-user nav__icon"></i> {t({ pt: 'Sobre', en: 'About' })}
+              </a>
+            </li>
+
+            <li className="nav__item">
+              <a
+                href="#experience"
+                className={`nav__link ${activeLink === 'experience' ? 'active-link' : ''}`}
+                onClick={(e) => handleLinkClick('experience', e)}
+              >
+                <i className="uil uil-suitcase nav__icon"></i> {t({ pt: 'Experiência', en: 'Experience' })}
               </a>
             </li>
 
@@ -171,7 +183,7 @@ function Header() {
                 className={`nav__link ${activeLink === 'softskills' ? 'active-link' : ''}`}
                 onClick={(e) => handleLinkClick('softskills', e)}
               >
-                <i className="uil uil-swatchbook nav__icon"></i> Skills
+                <i className="uil uil-swatchbook nav__icon"></i> {t({ pt: 'Skills', en: 'Skills' })}
               </a>
             </li>
 
@@ -181,7 +193,7 @@ function Header() {
                 className={`nav__link ${activeLink === 'portfolio' ? 'active-link' : ''}`}
                 onClick={(e) => handleLinkClick('portfolio', e)}
               >
-                <i className="uil uil-briefcase-alt nav__icon"></i> Projetos
+                <i className="uil uil-briefcase-alt nav__icon"></i> {t({ pt: 'Projetos', en: 'Projects' })}
               </a>
             </li>
             <li className="nav__item">
@@ -190,7 +202,7 @@ function Header() {
                 className={`nav__link ${activeLink === 'contact' ? 'active-link' : ''}`}
                 onClick={(e) => handleLinkClick('contact', e)}
               >
-                <i className="uil uil-envelope-alt nav__icon"></i> Contato
+                <i className="uil uil-envelope-alt nav__icon"></i> {t({ pt: 'Contato', en: 'Contact' })}
               </a>
             </li>
           </ul>
@@ -200,19 +212,31 @@ function Header() {
             onClick={toggleMenu}
             role="button"
             tabIndex={0}
-            aria-label="Fechar menu"
+            aria-label={t({ pt: 'Fechar menu', en: 'Close menu' })}
             onKeyDown={(e) => e.key === 'Enter' && toggleMenu()}
           ></i>
         </div>
 
         <div className="nav__btns">
+          <button
+            type="button"
+            className="lang-switch"
+            onClick={() => setLang(lang === 'pt' ? 'en' : 'pt')}
+            aria-label={lang === 'pt' ? 'Switch to English' : 'Mudar para português'}
+            title={lang === 'pt' ? 'Switch to English' : 'Mudar para português'}
+          >
+            <span className={lang === 'pt' ? 'lang-switch__opt--active' : ''}>PT</span>
+            <span className="lang-switch__sep" aria-hidden="true">/</span>
+            <span className={lang === 'en' ? 'lang-switch__opt--active' : ''}>EN</span>
+          </button>
+
           <i
             className="uil uil-moon change-theme"
             id="theme-button"
             onClick={toggleTheme}
             role="button"
             tabIndex={0}
-            aria-label="Alternar tema claro/escuro"
+            aria-label={t({ pt: 'Alternar tema claro/escuro', en: 'Toggle light/dark theme' })}
             onKeyDown={(e) => e.key === 'Enter' && toggleTheme()}
           ></i>
 
@@ -223,7 +247,11 @@ function Header() {
             onClick={toggleMenu}
             role="button"
             tabIndex={0}
-            aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-label={
+              isMenuOpen
+                ? t({ pt: 'Fechar menu', en: 'Close menu' })
+                : t({ pt: 'Abrir menu', en: 'Open menu' })
+            }
             aria-expanded={isMenuOpen}
             onKeyDown={(e) => e.key === 'Enter' && toggleMenu()}
           >

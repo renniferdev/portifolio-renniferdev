@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { useLang } from '../i18n';
 
 function Contact() {
+  const { t } = useLang();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -46,7 +48,12 @@ function Contact() {
       }
 
       if (response.ok) {
-        setMessage('Email enviado com sucesso! Obrigado pelo contato.');
+        setMessage(
+          t({
+            pt: 'Email enviado com sucesso! Obrigado pelo contato.',
+            en: 'Email sent successfully! Thanks for reaching out.',
+          })
+        );
         setMessageType('success');
         setFormData({
           name: '',
@@ -55,11 +62,19 @@ function Contact() {
           message: '',
         });
       } else {
-        setMessage(data.message || 'Erro ao enviar email. Tente novamente.');
+        setMessage(
+          data.message ||
+            t({ pt: 'Erro ao enviar email. Tente novamente.', en: 'Error sending email. Please try again.' })
+        );
         setMessageType('error');
       }
     } catch (error) {
-      setMessage('Erro ao enviar email. Tente novamente mais tarde.');
+      setMessage(
+        t({
+          pt: 'Erro ao enviar email. Tente novamente mais tarde.',
+          en: 'Error sending email. Please try again later.',
+        })
+      );
       setMessageType('error');
     } finally {
       setLoading(false);
@@ -69,9 +84,11 @@ function Contact() {
   return (
     <section className="contact section" id="contact">
       <div className="section__header">
-        <span className="section__eyebrow">fale_comigo</span>
-        <h2 className="section__title">Entre em contato</h2>
-        <span className="section__subtitle">Tem um projeto em mente? Vamos conversar.</span>
+        <span className="section__eyebrow">{t({ pt: 'fale_comigo', en: 'get_in_touch' })}</span>
+        <h2 className="section__title">{t({ pt: 'Entre em contato', en: 'Get in touch' })}</h2>
+        <span className="section__subtitle">
+          {t({ pt: 'Tem um projeto em mente? Vamos conversar.', en: "Have a project in mind? Let's talk." })}
+        </span>
       </div>
 
       <div className="contact__container container grid">
@@ -82,8 +99,8 @@ function Contact() {
               className="whatsapp-icon"
               target="_blank"
               rel="noopener noreferrer"
-              title="Entre em contato pelo WhatsApp"
-              aria-label="Entre em contato pelo WhatsApp"
+              title={t({ pt: 'Entre em contato pelo WhatsApp', en: 'Contact me on WhatsApp' })}
+              aria-label={t({ pt: 'Entre em contato pelo WhatsApp', en: 'Contact me on WhatsApp' })}
             >
               <i className="uil uil-whatsapp contact__icon"></i>
             </a>
@@ -96,8 +113,8 @@ function Contact() {
             <a
               href="mailto:rennifer10@gmail.com"
               className="email-icon"
-              title="Enviar email"
-              aria-label="Enviar email para rennifer10@gmail.com"
+              title={t({ pt: 'Enviar email', en: 'Send email' })}
+              aria-label={t({ pt: 'Enviar email para rennifer10@gmail.com', en: 'Send email to rennifer10@gmail.com' })}
             >
               <i className="uil uil-envelope contact__icon"></i>
             </a>
@@ -113,14 +130,14 @@ function Contact() {
               className="location-icon"
               target="_blank"
               rel="noopener noreferrer"
-              title="Ver localização no Google Maps"
-              aria-label="Ver localização no Google Maps"
+              title={t({ pt: 'Ver localização no Google Maps', en: 'View location on Google Maps' })}
+              aria-label={t({ pt: 'Ver localização no Google Maps', en: 'View location on Google Maps' })}
             >
               <i className="uil uil-map-marker contact__icon"></i>
             </a>
 
             <div>
-              <h3 className="contact__title">Localização</h3>
+              <h3 className="contact__title">{t({ pt: 'Localização', en: 'Location' })}</h3>
               <span className="contact__subtitle">Betim - MG</span>
             </div>
           </div>
@@ -130,8 +147,8 @@ function Contact() {
               className="linkedin-icon"
               target="_blank"
               rel="noopener noreferrer"
-              title="Meu perfil no LinkedIn"
-              aria-label="Meu perfil no LinkedIn"
+              title={t({ pt: 'Meu perfil no LinkedIn', en: 'My LinkedIn profile' })}
+              aria-label={t({ pt: 'Meu perfil no LinkedIn', en: 'My LinkedIn profile' })}
             >
               <i className="uil uil-linkedin-alt contact__icon"></i>
             </a>
@@ -147,8 +164,8 @@ function Contact() {
               className="github-icon"
               target="_blank"
               rel="noopener noreferrer"
-              title="Meu perfil no GitHub"
-              aria-label="Meu perfil no GitHub"
+              title={t({ pt: 'Meu perfil no GitHub', en: 'My GitHub profile' })}
+              aria-label={t({ pt: 'Meu perfil no GitHub', en: 'My GitHub profile' })}
             >
               <i className="uil uil-github-alt contact__icon"></i>
             </a>
@@ -164,13 +181,13 @@ function Contact() {
           <div className="contact__inputs grid">
             <div className="contact__content">
               <label htmlFor="contact-name" className="contact__label">
-                Nome <span className="contact__required" aria-hidden="true">*</span>
+                {t({ pt: 'Nome', en: 'Name' })} <span className="contact__required" aria-hidden="true">*</span>
               </label>
               <input
                 id="contact-name"
                 type="text"
                 name="name"
-                placeholder="Digite seu nome"
+                placeholder={t({ pt: 'Digite seu nome', en: 'Enter your name' })}
                 autoComplete="off"
                 required
                 aria-required="true"
@@ -188,7 +205,7 @@ function Contact() {
                 id="contact-email"
                 type="email"
                 name="email"
-                placeholder="Digite seu email"
+                placeholder={t({ pt: 'Digite seu email', en: 'Enter your email' })}
                 autoComplete="off"
                 required
                 aria-required="true"
@@ -201,13 +218,13 @@ function Contact() {
           </div>
           <div className="contact__content">
             <label htmlFor="contact-subject" className="contact__label">
-              Assunto <span className="contact__required" aria-hidden="true">*</span>
+              {t({ pt: 'Assunto', en: 'Subject' })} <span className="contact__required" aria-hidden="true">*</span>
             </label>
             <input
               id="contact-subject"
               type="text"
               name="projeto"
-              placeholder="Como posso ajudar?"
+              placeholder={t({ pt: 'Como posso ajudar?', en: 'How can I help?' })}
               autoComplete="off"
               required
               aria-required="true"
@@ -219,14 +236,14 @@ function Contact() {
           </div>
           <div className="contact__content">
             <label htmlFor="contact-message" className="contact__label">
-              Mensagem <span className="contact__required" aria-hidden="true">*</span>
+              {t({ pt: 'Mensagem', en: 'Message' })} <span className="contact__required" aria-hidden="true">*</span>
             </label>
             <textarea
               id="contact-message"
               name="message"
               cols="30"
               rows="10"
-              placeholder="Digite sua mensagem"
+              placeholder={t({ pt: 'Digite sua mensagem', en: 'Enter your message' })}
               required
               aria-required="true"
               className="contact__input"
@@ -252,7 +269,9 @@ function Contact() {
               className="button button--flex"
               disabled={loading}
             >
-              {loading ? 'Enviando...' : 'Enviar Mensagem'}
+              {loading
+                ? t({ pt: 'Enviando...', en: 'Sending...' })
+                : t({ pt: 'Enviar Mensagem', en: 'Send Message' })}
               <i className="uil uil-message button__icon"></i>
             </button>
           </div>

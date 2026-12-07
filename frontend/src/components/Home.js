@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import Typed from 'typed.js';
 import CVModal from './CVModal';
+import { useLang } from '../i18n';
 
 function Home() {
   const [isCVModalOpen, setIsCVModalOpen] = useState(false);
+  const { lang, t } = useLang();
 
   useEffect(() => {
     const typed = new Typed('.home__typed-text', {
-      strings: ['Desenvolvedor Full Stack'],
+      strings: [lang === 'pt' ? 'Desenvolvedor Full Stack' : 'Full Stack Developer'],
       typeSpeed: 50,
       backSpeed: 30,
       typeDelay: 1000,
@@ -16,7 +18,7 @@ function Home() {
     });
 
     return () => typed.destroy();
-  }, []);
+  }, [lang]);
 
   const handleViewCV = () => {
     setIsCVModalOpen(true);
@@ -33,9 +35,9 @@ function Home() {
   ];
 
   const stats = [
-    { value: '1+', label: 'app publicado na Google Play' },
-    { value: '5+', label: 'projetos entregues' },
-    { value: 'Full Stack', label: 'do banco à interface' },
+    { value: '1+', label: t({ pt: 'app publicado na Google Play', en: 'app published on Google Play' }) },
+    { value: '5+', label: t({ pt: 'projetos entregues', en: 'projects delivered' }) },
+    { value: 'Full Stack', label: t({ pt: 'do banco à interface', en: 'from database to UI' }) },
   ];
 
   return (
@@ -43,14 +45,31 @@ function Home() {
       <div className="home__container container">
         <div className="home__content">
           <div className="home__data">
-            <span className="home__eyebrow">desenvolvedor_full_stack</span>
+            <span className="home__eyebrow">
+              {t({ pt: 'desenvolvedor_full_stack', en: 'full_stack_developer' })}
+            </span>
 
             <h1 className="home__title">
-              Rennifer Teixeira constrói produtos <span className="home__title-highlight">completos</span>, do banco de dados à interface.
+              {lang === 'pt' ? (
+                <>
+                  Rennifer Teixeira constrói produtos{' '}
+                  <span className="home__title-highlight">completos</span>, do banco de dados à
+                  interface.
+                </>
+              ) : (
+                <>
+                  Rennifer Teixeira builds <span className="home__title-highlight">complete</span>{' '}
+                  products, from the database to the interface.
+                </>
+              )}
             </h1>
 
-            <h2 className="home__subtitle">
-              Sou <span className="home__typed-text"></span>. Crio aplicações web e mobile escaláveis com React, Node.js e AWS — do primeiro commit à publicação nas lojas.
+            <h2 className="home__subtitle" key={lang}>
+              {t({ pt: 'Sou', en: "I'm a" })} <span className="home__typed-text"></span>.{' '}
+              {t({
+                pt: 'Crio aplicações web e mobile escaláveis com React, Node.js e AWS — do primeiro commit à publicação nas lojas.',
+                en: 'I build scalable web and mobile apps with React, Node.js and AWS — from the first commit to the app stores.',
+              })}
             </h2>
 
             <div className="home__stats">
@@ -72,7 +91,7 @@ function Home() {
 
             <div className="home__actions">
               <a href="#portfolio" className="home__cta-button">
-                <span>Ver Projetos</span>
+                <span>{t({ pt: 'Ver Projetos', en: 'View Projects' })}</span>
                 <i className="uil uil-arrow-right home__cta-icon"></i>
               </a>
               <a
@@ -81,14 +100,14 @@ function Home() {
                 rel="noopener noreferrer"
                 className="home__cta-button home__cta-button--secondary"
               >
-                <span>Falar comigo</span>
+                <span>{t({ pt: 'Falar comigo', en: 'Contact me' })}</span>
                 <i className="uil uil-whatsapp home__cta-icon"></i>
               </a>
             </div>
 
             <button onClick={handleViewCV} className="home__cv-link">
               <i className="uil uil-file-pdf"></i>
-              Baixar currículo em PDF
+              {t({ pt: 'Baixar currículo em PDF', en: 'Download résumé (PDF, in Portuguese)' })}
             </button>
 
             <CVModal isOpen={isCVModalOpen} onClose={() => setIsCVModalOpen(false)} />
@@ -118,9 +137,12 @@ function Home() {
           <div className="home__profile-wrapper">
             <div className="home__profile-frame"></div>
             <img
-              src="/img/perfil.png"
-              alt="Rennifer - Desenvolvedor Full Stack"
+              src="/img/perfil.webp"
+              alt={t({ pt: 'Rennifer - Desenvolvedor Full Stack', en: 'Rennifer - Full Stack Developer' })}
               className="home__profile-img"
+              width="640"
+              height="640"
+              fetchpriority="high"
             />
           </div>
         </div>

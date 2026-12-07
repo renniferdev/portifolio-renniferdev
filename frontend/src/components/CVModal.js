@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLang } from '../i18n';
 import styled from 'styled-components';
 
 const ModalOverlay = styled.div`
@@ -137,6 +138,7 @@ const PDFViewer = styled.iframe`
 `;
 
 function CVModal({ isOpen, onClose }) {
+  const { t } = useLang();
   if (!isOpen) return null;
 
   const handleBackdropClick = (e) => {
@@ -151,11 +153,15 @@ function CVModal({ isOpen, onClose }) {
     <ModalOverlay onClick={handleBackdropClick}>
       <ModalContent>
         <ModalHeader>
-          <DownloadLink href={cvPath} download aria-label="Baixar currículo em PDF">
+          <DownloadLink
+            href={cvPath}
+            download
+            aria-label={t({ pt: 'Baixar currículo em PDF', en: 'Download résumé (PDF)' })}
+          >
             <i className="uil uil-download-alt"></i>
-            Baixar PDF
+            {t({ pt: 'Baixar PDF', en: 'Download PDF' })}
           </DownloadLink>
-          <CloseButton onClick={onClose} aria-label="Fechar">
+          <CloseButton onClick={onClose} aria-label={t({ pt: 'Fechar', en: 'Close' })}>
             <i className="uil uil-times"></i>
           </CloseButton>
         </ModalHeader>
@@ -165,7 +171,7 @@ function CVModal({ isOpen, onClose }) {
             <PDFViewer
               src={cvPath}
               type="application/pdf"
-              title="Currículo - Rennifer Teixeira"
+              title={t({ pt: 'Currículo - Rennifer Teixeira', en: 'Résumé - Rennifer Teixeira' })}
               allowFullScreen
             />
           </PDFContainer>

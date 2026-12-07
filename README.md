@@ -244,21 +244,18 @@ Abaixo estão imagens que demonstram a estrutura e interface do portfólio:
 
 ### **Projetos em Destaque**
 
-#### Projeto 1: AllCanci
-![AllCanci](./frontend/public/img/allcanci.PNG)
-![AllCanci Modal](./frontend/public/img/MODAL1allcanci.PNG)
+| Projeto | Tipo | Stack |
+|---|---|---|
+| **Mapa Comercial e Inteligência Geográfica**: mapa web e mobile integrado ao Bitrix24, com rotas comerciais e carregamento por área visível | Profissional (Allcanci) | React, React Native, Node.js |
+| **Simulador de Orçamentos e Automação de Documentos**: PDV e propostas com cálculos automáticos e geração de documentos | Profissional (Allcanci) | React, Python |
+| **Allcanci — Gestão Escolar**: app de monitoramento de equipamentos publicado na Google Play | Profissional (Allcanci) | React Native, TypeScript, AWS |
+| **Sistema de Agendamento**: agenda online multi-loja, com 91 testes automatizados ([demo](https://agendamento-rt.vercel.app/recrutador) · [código](https://github.com/renniferdev/agendamento)) | Pessoal | React, TypeScript, Node.js, PostgreSQL |
+| **PósObra Hub**: chamados de assistência técnica com SLA e classificação automática, com 347 testes ([demo](https://posobra-hub.onrender.com) · [código](https://github.com/renniferdev/posobra-hub)) | Pessoal | Laravel, Livewire, Python |
 
-#### Projeto 2: Barbearia
-![Barbearia](./frontend/public/img/barbearia.png)
-
-#### Projeto 3: Fabric & Tales
-![Fabric & Tales](./frontend/public/img/fabric-e-tales.png)
-
-#### Projeto 4: Quiz
-![Quiz](./frontend/public/img/quiz-img.png)
-
-#### Projeto 5: Busca de CEP
-![CEP](./frontend/public/img/Cep.png)
+<div align="center">
+  <img src="./frontend/public/img/projetos/agendamento/agenda-do-dono.webp" alt="Sistema de Agendamento" width="48%">
+  <img src="./frontend/public/img/projetos/posobra/painel.webp" alt="PósObra Hub" width="48%">
+</div>
 
 ---
 
