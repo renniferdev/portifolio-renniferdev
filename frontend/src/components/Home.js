@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import Typed from 'typed.js';
+import React, { useState } from 'react';
 import CVModal from './CVModal';
 import { useLang } from '../i18n';
 
@@ -7,37 +6,20 @@ function Home() {
   const [isCVModalOpen, setIsCVModalOpen] = useState(false);
   const { lang, t } = useLang();
 
-  useEffect(() => {
-    const typed = new Typed('.home__typed-text', {
-      strings: [lang === 'pt' ? 'Desenvolvedor Full Stack' : 'Full Stack Developer'],
-      typeSpeed: 50,
-      backSpeed: 30,
-      typeDelay: 1000,
-      backDelay: 5000,
-      loop: true,
-    });
-
-    return () => typed.destroy();
-  }, [lang]);
-
   const handleViewCV = () => {
     setIsCVModalOpen(true);
   };
 
-  const technologies = [
-    'React.js',
-    'React Native',
-    'Node.js',
-    'PostgreSQL',
-    'TypeScript',
-    'AWS',
-    'Docker',
-  ];
-
   const stats = [
-    { value: '1+', label: t({ pt: 'app publicado na Google Play', en: 'app published on Google Play' }) },
-    { value: '5+', label: t({ pt: 'projetos entregues', en: 'projects delivered' }) },
-    { value: 'Full Stack', label: t({ pt: 'do banco à interface', en: 'from database to UI' }) },
+    {
+      value: t({ pt: '1 ano e 4 meses', en: '1 year 4 months' }),
+      label: t({ pt: 'como dev na Allcanci', en: 'as a developer at Allcanci' }),
+    },
+    {
+      value: 'App Store + Google Play',
+      label: t({ pt: 'app mobile publicado', en: 'mobile app published' }),
+    },
+    { value: '5', label: t({ pt: 'projetos no portfólio', en: 'projects in this portfolio' }) },
   ];
 
   return (
@@ -46,7 +28,7 @@ function Home() {
         <div className="home__content">
           <div className="home__data">
             <span className="home__eyebrow">
-              {t({ pt: 'desenvolvedor_full_stack', en: 'full_stack_developer' })}
+              {t({ pt: 'Disponível para novas oportunidades', en: 'Open to new opportunities' })}
             </span>
 
             <h1 className="home__title">
@@ -64,8 +46,12 @@ function Home() {
               )}
             </h1>
 
-            <h2 className="home__subtitle" key={lang}>
-              {t({ pt: 'Sou', en: "I'm a" })} <span className="home__typed-text"></span>.{' '}
+            <h2 className="home__subtitle">
+              {t({ pt: 'Sou', en: "I'm a" })}{' '}
+              <span className="home__typed-text">
+                {t({ pt: 'Desenvolvedor Full Stack', en: 'Full Stack Developer' })}
+              </span>
+              .{' '}
               {t({
                 pt: 'Crio aplicações web e mobile escaláveis com React, Node.js e AWS — do primeiro commit à publicação nas lojas.',
                 en: 'I build scalable web and mobile apps with React, Node.js and AWS — from the first commit to the app stores.',
@@ -78,14 +64,6 @@ function Home() {
                   <span className="home__stat-value">{stat.value}</span>
                   <span className="home__stat-label">{stat.label}</span>
                 </div>
-              ))}
-            </div>
-
-            <div className="home__technologies">
-              {technologies.map((tech, index) => (
-                <span key={index} className="home__tech-chip">
-                  {tech}
-                </span>
               ))}
             </div>
 
@@ -103,12 +81,15 @@ function Home() {
                 <span>{t({ pt: 'Falar comigo', en: 'Contact me' })}</span>
                 <i className="uil uil-whatsapp home__cta-icon"></i>
               </a>
+              <button
+                type="button"
+                onClick={handleViewCV}
+                className="home__cta-button home__cta-button--secondary"
+              >
+                <span>{t({ pt: 'Currículo (PDF)', en: 'Résumé (PDF, in Portuguese)' })}</span>
+                <i className="uil uil-file-download home__cta-icon"></i>
+              </button>
             </div>
-
-            <button onClick={handleViewCV} className="home__cv-link">
-              <i className="uil uil-file-pdf"></i>
-              {t({ pt: 'Baixar currículo em PDF', en: 'Download résumé (PDF, in Portuguese)' })}
-            </button>
 
             <CVModal isOpen={isCVModalOpen} onClose={() => setIsCVModalOpen(false)} />
 

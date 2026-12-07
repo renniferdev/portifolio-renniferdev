@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useLang } from '../i18n';
 
 function Skills() {
   const { t } = useLang();
-  const [activeCategory, setActiveCategory] = useState(0);
 
   const groupedCategories = [
     {
@@ -76,32 +75,25 @@ function Skills() {
       </span>
       <h2 className="technologies__title">{t({ pt: 'Stack técnica', en: 'Tech stack' })}</h2>
 
-      <div className="skills__tabs" role="tablist">
-        {groupedCategories.map((category, index) => (
-          <button
-            key={index}
-            role="tab"
-            aria-selected={activeCategory === index}
-            className={`skills__tab ${activeCategory === index ? 'active' : ''}`}
-            onClick={() => setActiveCategory(index)}
-          >
-            <i className={category.icon}></i>
-            {category.name}
-          </button>
-        ))}
-      </div>
-
-      <div className="skills__grid" role="tabpanel">
-        {groupedCategories[activeCategory].technologies.map((tech, index) => (
-          <div key={index} className="skills__item" style={{ animationDelay: `${index * 0.04}s` }}>
-            <div className="skills__item-icon">
-              {tech.image ? (
-                <img src={tech.image} alt={tech.name} />
-              ) : (
-                <i className={tech.icon}></i>
-              )}
-            </div>
-            <span className="skills__item-name">{tech.name}</span>
+      <div className="skills__groups">
+        {groupedCategories.map((category) => (
+          <div key={category.name} className="skills__group">
+            <h3 className="skills__group-title">
+              <i className={category.icon} aria-hidden="true"></i>
+              {category.name}
+            </h3>
+            <ul className="skills__list">
+              {category.technologies.map((tech) => (
+                <li key={tech.name} className="skills__chip">
+                  {tech.image ? (
+                    <img src={tech.image} alt="" aria-hidden="true" />
+                  ) : (
+                    <i className={tech.icon} aria-hidden="true"></i>
+                  )}
+                  {tech.name}
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
